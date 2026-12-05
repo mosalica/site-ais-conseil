@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>Dossier KPI — Camara Conseil (CBDC)</title>
+    <title>Camara Conseil en chiffres — Camara Conseil | Conseil en cybersécurité et IA, Dieppe</title>
+    <meta name="description" content="Camara Conseil en chiffres : le modèle, le marché et le laboratoire — et où j'en suis, honnêtement. Conseil en agents IA sécurisés pour les entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique." />
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
 
@@ -14,11 +15,11 @@
         --navy-deep: #0a1e31;
         --teal: #0e7c7b;
         --teal-dark: #0a5f5e;
-        --cream: #faf6f0;
+        --cream: #faf7f2;
         --paper: #ffffff;
         --ink: #1c2733;
-        --ink-soft: #45525f;
-        --line: #ddd3c4;
+        --ink-soft: #5f5a50;
+        --line: #ddd3c0;
         --teal-soft: #e3efee;
         --gold: #c99a3c;
         --shadow: 0 1px 3px rgba(15, 42, 67, .10), 0 6px 18px rgba(15, 42, 67, .06);
@@ -179,6 +180,17 @@
       @media (prefers-color-scheme: dark) { footer .honest { color: var(--ink); } }
       footer .fine { color: var(--ink-soft); font-size: .88rem; margin: 0; }
 
+      /* ---------- Navigation du site ---------- */
+      nav.site-nav { background: var(--navy-deep); padding: 12px 20px; display: flex; gap: 4px 22px; flex-wrap: wrap; align-items: center; }
+      nav.site-nav a { color: #d8e2ea; text-decoration: none; font-weight: 600; font-size: .95rem; }
+      nav.site-nav a:hover { color: #fff; text-decoration: underline; }
+      nav.site-nav .langue { margin-left: auto; font-size: .9rem; }
+      nav.site-nav .langue a.actif { color: #fff; text-decoration: underline; }
+      footer .sig { font-family: Georgia, serif; font-weight: 700; font-size: 1.05rem; color: var(--navy); margin: 0 0 8px; }
+      @media (prefers-color-scheme: dark) { footer .sig { color: var(--ink); } }
+      footer .coord { color: var(--ink-soft); font-size: .95rem; margin: 0; }
+      footer .coord a { color: var(--teal-dark); }
+
       /* ---------- Mobile ---------- */
       @media (max-width: 860px) {
         .kpi-grid { grid-template-columns: 1fr 1fr; }
@@ -194,35 +206,30 @@
     </style>
   </head>
   <body>
+    <nav class="site-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="services.html">Services</a>
+      <a href="donnees-ia.html">Vos données et l'IA</a>
+      <a href="methode-demo.html">Méthode et démo</a>
+      <a href="notre-approche.html">Mon approche</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="contact.html">Contact</a>
+      <span class="langue"><a href="dossier-kpi.html" class="actif">FR</a> | <a href="en/dossier-kpi.html">EN</a></span>
+    </nav>
     <div class="wrap">
 
       <header class="hero">
         <div class="hero-inner">
           <p class="firm">Camara Conseil</p>
-          <h1>Dossier de demande de prêt Impact urbain</h1>
-          <p class="prepared">Préparé pour <strong>Myriam Sonier, CBDC Westmorland Albert</strong> — 18 novembre 2026</p>
-          <p class="intro">Voici mon dossier en chiffres clés. Les trois documents complets sont joints à mon courriel et téléchargeables ci-dessous.</p>
+          <h1>Camara Conseil en chiffres</h1>
+          <p class="intro">La plupart des projets IA s'arrêtent entre la démo et la production. Je suis le pont.</p>
+          <p class="intro" style="margin-top:10px;">Voici Camara Conseil en chiffres : le modèle, le marché, le laboratoire — et où j'en suis, honnêtement.</p>
           <p class="sig">— <strong>Mohamed Salif Camara</strong>, Camara Conseil, Dieppe (N.-B.)</p>
         </div>
       </header>
 
       <!-- Chiffres clés -->
-      <div class="kpi-grid" role="list" aria-label="Chiffres clés du dossier">
-        <div class="kpi" role="listitem">
-          <p class="label">Montant demandé</p>
-          <p class="value">13&#8201;000&#8201;$</p>
-          <p class="detail">TTC — 11&#8201;300&#8201;$ HT + 1&#8201;695&#8201;$ de TVH (15&#8201;%)</p>
-        </div>
-        <div class="kpi" role="listitem">
-          <p class="label">Revenus projetés · 24 mois</p>
-          <p class="value">133&#8201;350&#8201;$</p>
-          <p class="detail">HT, sur 12 entreprises clientes</p>
-        </div>
-        <div class="kpi" role="listitem">
-          <p class="label">Net d'exploitation · 24 mois</p>
-          <p class="value">+115&#8201;350&#8201;$</p>
-          <p class="detail">Après 750&#8201;$/mois de charges fixes</p>
-        </div>
+      <div class="kpi-grid" role="list" aria-label="Chiffres clés" style="grid-template-columns: 1fr;">
         <div class="kpi" role="listitem">
           <p class="label">Part du bassin visée</p>
           <p class="value">&lt;&#8201;1&#8201;%</p>
@@ -230,60 +237,21 @@
         </div>
       </div>
 
-      <!-- Le modèle en chiffres -->
-      <section aria-labelledby="modele-titre">
-        <h2 id="modele-titre">Le modèle, en chiffres</h2>
-        <p class="section-sub">Je pars d'une cadence prudente : un diagnostic tous les deux mois. Chaque diagnostic crédité ouvre, dans la plupart des cas, un déploiement chez le même client.</p>
-
-        <div class="toggle-row">
-          <div class="toggle" role="group" aria-label="Choisir la période">
-            <button type="button" id="btn-24" aria-pressed="true">24 mois</button>
-            <button type="button" id="btn-12" aria-pressed="false">Année 1</button>
-          </div>
-          <p class="toggle-hint" id="period-label">Projection complète sur 24 mois</p>
-        </div>
-
-        <div class="model-grid">
-          <div class="model-card">
-            <p class="m-label">Revenus (HT)</p>
-            <p class="m-value" id="m-revenus">133&#8201;350&#8201;$</p>
-            <p class="m-detail" id="m-revenus-d">Diagnostics, déploiements et accompagnements confondus</p>
-          </div>
-          <div class="model-card">
-            <p class="m-label">Net d'exploitation</p>
-            <p class="m-value" id="m-net">+115&#8201;350&#8201;$</p>
-            <p class="m-detail">Après des charges fixes de 750&#8201;$/mois, tenues basses dès le départ</p>
-          </div>
-          <div class="model-card">
-            <p class="m-label">Diagnostics signés</p>
-            <p class="m-value" id="m-diag">12</p>
-            <p class="m-detail" id="m-diag-d">Un tous les deux mois, soit 12 entreprises clientes</p>
-          </div>
-        </div>
-
-        <div class="assise">
-          <p><strong>Mon assise pour rembourser :</strong> je suis en poste permanent comme spécialiste en surveillance informatique, à 90&#8201;000&#8201;$/an, à compter du 23 novembre 2026. Le remboursement du prêt ne dépend donc pas de la montée en charge de Camara Conseil.</p>
-        </div>
-      </section>
-
       <!-- Services -->
       <section aria-labelledby="services-titre">
         <h2 id="services-titre">Ce que je vends</h2>
-        <p class="section-sub">Trois services simples, pensés pour des PME qui veulent adopter l'IA sans y laisser leurs données : je mets en place des agents IA utiles au quotidien, et je sécurise ce qu'on leur confie.</p>
+        <p class="section-sub">Trois services simples, pensés pour des entreprises qui veulent adopter l'IA sans y laisser leurs données : je mets en place des agents IA utiles au quotidien, et je sécurise ce qu'on leur confie.</p>
         <div class="svc-grid">
           <article class="svc">
             <h3>Diagnostic</h3>
-            <p class="price">2&#8201;950&#8201;$ ou 4&#8201;950&#8201;$</p>
-            <p>2&#8201;950&#8201;$ pour une PME d'environ 25 employés ou moins, 4&#8201;950&#8201;$ au-delà. De 3 à 5 jours sur place et à distance. Le montant est crédité sur le premier déploiement du même client.</p>
+            <p>En 3 à 5 jours, sur place et à distance, j'établis l'inventaire de vos données, leur classification en quatre niveaux, les accès par rôles, le choix du modèle et les règles de conservation et de journalisation. Le Diagnostic est crédité sur le premier déploiement du même client, une fois par client.</p>
           </article>
           <article class="svc">
             <h3>Déploiement</h3>
-            <p class="price">dès 4&#8201;900&#8201;$</p>
-            <p>Je mets en production les agents IA retenus au diagnostic : accès encadrés, données protégées, équipe formée à s'en servir.</p>
+            <p>Je mets en production les agents IA retenus au Diagnostic : accès encadrés, données protégées, équipe formée à s'en servir.</p>
           </article>
           <article class="svc">
             <h3>Accompagnement</h3>
-            <p class="price">dès 850&#8201;$/mois</p>
             <p>Suivi mensuel : ajustements, surveillance des usages, sécurité des accès et des clés, et nouvelles automatisations au fil des besoins.</p>
           </article>
         </div>
@@ -292,7 +260,8 @@
       <!-- Marché -->
       <section aria-labelledby="marche-titre">
         <h2 id="marche-titre">Le marché autour de moi</h2>
-        <p class="section-sub">Je n'ai pas besoin d'une grosse part du marché pour que les chiffres tiennent : moins de 1&#8201;% du bassin d'entreprises de ma taille cible, dans le Grand Moncton seulement.</p>
+        <p class="section-sub">Je n'ai pas besoin d'une grosse part du marché pour que les chiffres tiennent : moins de 1&#8201;% du bassin d'entreprises de ma taille cible, dans le Grand Moncton — mon point de départ. Et mon marché ne s'arrête pas là : je travaille à distance, en Amérique du Nord (Québec-Montréal), en Europe et en Afrique, et partout dans le monde.</p>
+        <p class="section-sub">Je travaille d'abord avec les professions réglementées — comptables, avocats, notaires, cliniques, courtiers — là où les données sont sensibles et chaque décision compte.</p>
 
         <div class="market-grid">
           <div class="panel">
@@ -314,13 +283,13 @@
               <div class="bar-head"><span>Entreprises qui prévoient l'adopter d'ici 12 mois</span><span class="pct">25,2&#8201;%</span></div>
               <div class="bar-track"><div class="bar-fill" data-w="25.2"></div></div>
             </div>
-            <p class="bar-note">Deux mesures distinctes : je ne les additionne pas. Elles montrent un marché en mouvement, où la plupart des PME n'ont pas encore fait le pas — c'est là que je me place.</p>
+            <p class="bar-note">Deux mesures distinctes : je ne les additionne pas. Elles montrent un marché en mouvement, où la plupart des entreprises n'ont pas encore fait le pas — c'est là que je me place.</p>
           </div>
         </div>
 
         <div class="panel" style="margin-top:14px;">
-          <h3>Ma cible : 12 manufacturiers du Grand Moncton</h3>
-          <p style="margin-top:0;">J'ai identifié nommément les entreprises que je compte approcher en premier, à Moncton et à Dieppe :</p>
+          <h3>Ma veille locale : douze manufacturiers du Grand Moncton</h3>
+          <p style="margin-top:0;">Mon créneau de départ, ce sont les professions réglementées. Dans le Grand Moncton, j'ai aussi identifié nommément douze entreprises manufacturières — ma veille locale :</p>
           <ul class="targets">
             <li>APEX Industries</li>
             <li>Malley Industries</li>
@@ -339,66 +308,19 @@
         </div>
       </section>
 
-      <!-- Financement -->
-      <section aria-labelledby="financement-titre">
-        <h2 id="financement-titre">À quoi sert le prêt</h2>
-        <p class="section-sub">Le cœur du montant, c'est ma station de laboratoire : la machine sur laquelle je construis et je teste les agents IA et leurs protections, chez moi, avant de les déployer chez un client.</p>
-
-        <div class="split-bar" aria-hidden="true">
-          <div class="a" style="width:53.7%"></div>
-          <div class="b" style="width:46.3%"></div>
-        </div>
-        <p class="split-legend">
-          <span><span class="dot" style="background:var(--teal)"></span>Station de laboratoire — 6&#8201;065&#8201;$ HT</span>
-          <span><span class="dot" style="background:var(--gold)"></span>Autres besoins — ≈&#8201;5&#8201;250&#8201;$ HT</span>
-        </p>
-
-        <div style="overflow-x:auto; margin-top:16px;">
-          <table class="fin-table">
-            <thead>
-              <tr><th scope="col">Poste</th><th scope="col" class="num">Montant</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Station de laboratoire, assemblée pièce par pièce (détail dans le devis)</td><td class="num">6&#8201;065&#8201;$ HT</td></tr>
-              <tr><td>Autres besoins de démarrage</td><td class="num">≈&#8201;5&#8201;250&#8201;$ HT</td></tr>
-              <tr class="subtotal"><td>Sous-total hors taxes</td><td class="num">11&#8201;300&#8201;$</td></tr>
-              <tr><td>TVH (15&#8201;%)</td><td class="num">1&#8201;695&#8201;$</td></tr>
-              <tr class="total"><td>Total demandé</td><td class="num">13&#8201;000&#8201;$ TTC</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="section-sub" style="margin-top:14px;">Mon objectif ne dépend pas de ce prêt : avec ou sans financement, je me donne les moyens d'être totalement indépendant et de construire mon laboratoire, pour faire du reinforcement learning et de la sécurité de l'IA à grande échelle. Le prêt accélère le démarrage ; il ne le conditionne pas.</p>
-      </section>
-
-      <!-- Téléchargements -->
-      <section aria-labelledby="docs-titre">
-        <h2 id="docs-titre">Les documents complets</h2>
-        <p class="section-sub">Les mêmes fichiers que ceux joints à mon courriel, téléchargeables ici :</p>
-        <div class="dl-grid">
-          <a class="dl" href="https://muse.ai/files/1466419416543753/1683408726469189/zxfi2mtedm1ydetdhjn4tj6u/plan-affaires-camara-conseil-version-revisee-2026-11-18.pdf" target="_blank" rel="noopener">
-            <span class="dl-kind">Document principal</span>
-            <span class="dl-title">Plan d'affaires révisé</span>
-            <span class="dl-meta">11 pages · services détaillés, étude de marché, concurrence, cible</span>
-            <span class="dl-action">Télécharger le PDF ↓</span>
-          </a>
-          <a class="dl" href="https://muse.ai/files/1466419416543753/1175256688361943/u7qg4u96xg01cb9pnhml2yn3/projections-24-mois-tvh-2026-11-15.pdf" target="_blank" rel="noopener">
-            <span class="dl-kind">Chiffres</span>
-            <span class="dl-title">Projections sur 24 mois</span>
-            <span class="dl-meta">5 pages · revenus, charges et net, mois par mois</span>
-            <span class="dl-action">Télécharger le PDF ↓</span>
-          </a>
-          <a class="dl" href="https://muse.ai/files/1466419416543753/2718375795225722/boll1jl2ldbiy5vzo4nz6cki/devis-station-labo-camara-conseil-2026-11-17.pdf" target="_blank" rel="noopener">
-            <span class="dl-kind">Justificatif</span>
-            <span class="dl-title">Devis de la station de laboratoire</span>
-            <span class="dl-meta">1 page · le détail pièce par pièce des 6&#8201;065&#8201;$ HT</span>
-            <span class="dl-action">Télécharger le PDF ↓</span>
-          </a>
-        </div>
+      <!-- Le laboratoire -->
+      <section aria-labelledby="laboratoire-titre">
+        <h2 id="laboratoire-titre">Le laboratoire</h2>
+        <p class="section-sub">Le cœur de l'investissement, c'est ma station de laboratoire : la machine sur laquelle je construis et je teste les agents IA et leurs protections, chez moi, avant de les déployer chez un client.</p>
+        <p>Première vague achetée et reçue en décembre 2026 (2&#8201;259,69&#8201;$ TTC) ; la station complète était devisée à 6&#8201;065&#8201;$ HT en novembre 2026.</p>
+        <p>Mon objectif ne dépend d'aucun financement : avec ou sans financement, je me donne les moyens d'être totalement indépendant et de construire mon laboratoire, pour faire du reinforcement learning et de la sécurité de l'IA à grande échelle.</p>
       </section>
 
       <footer>
-        <p class="honest">Je n'ai pas encore de client ni de revenu. Ce dossier montre le marché, l'offre, la cible et les chiffres, et dit honnêtement où j'en suis.</p>
-        <p class="fine">Camara Conseil — Dieppe, Nouveau-Brunswick · Page préparée pour Myriam Sonier, CBDC Westmorland Albert, le 18 novembre 2026.</p>
+        <p class="honest">Je n'ai pas encore de client ni de revenu. Cette page montre le marché, l'offre, la cible et les chiffres, et dit honnêtement où j'en suis.</p>
+        <p class="sig">Adopter. Innover. Sécuriser.</p>
+        <p class="coord">Camara Conseil — Conseil en cybersécurité et IA — Basé à Dieppe (Nouveau-Brunswick), j'accompagne les entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique.<br>
+        <a href="contact.html">Me contacter</a> · <a href="https://www.linkedin.com/company/camaraconseil/">LinkedIn</a> · <a href="https://www.facebook.com/camaraconseil">Facebook</a> · <a href="https://www.instagram.com/camaraconseil.ca/">Instagram</a></p>
       </footer>
 
     </div>
@@ -406,48 +328,6 @@
     <script>
       (function () {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        /* ----- Bascule 24 mois / Année 1 ----- */
-        var periods = {
-          "24": {
-            label: "Projection complète sur 24 mois",
-            revenus: "133 350 $",
-            revenusD: "Diagnostics, déploiements et accompagnements confondus",
-            net: "+115 350 $",
-            diag: "12",
-            diagD: "Un tous les deux mois, soit 12 entreprises clientes"
-          },
-          "12": {
-            label: "Première année d'activité",
-            revenus: "44 450 $",
-            revenusD: "6 diagnostics et 5 déploiements la première année",
-            net: "+35 450 $",
-            diag: "6",
-            diagD: "Un tous les deux mois, dès la première année"
-          }
-        };
-        var btn24 = document.getElementById("btn-24");
-        var btn12 = document.getElementById("btn-12");
-        var elLabel = document.getElementById("period-label");
-        var elRev = document.getElementById("m-revenus");
-        var elRevD = document.getElementById("m-revenus-d");
-        var elNet = document.getElementById("m-net");
-        var elDiag = document.getElementById("m-diag");
-        var elDiagD = document.getElementById("m-diag-d");
-
-        function setPeriod(key) {
-          var p = periods[key];
-          btn24.setAttribute("aria-pressed", key === "24" ? "true" : "false");
-          btn12.setAttribute("aria-pressed", key === "12" ? "true" : "false");
-          elLabel.textContent = p.label;
-          elRev.textContent = p.revenus;
-          elRevD.textContent = p.revenusD;
-          elNet.textContent = p.net;
-          elDiag.textContent = p.diag;
-          elDiagD.textContent = p.diagD;
-        }
-        btn24.addEventListener("click", function () { setPeriod("24"); });
-        btn12.addEventListener("click", function () { setPeriod("12"); });
 
         /* ----- Barres animées à l'apparition ----- */
         function fillBars() {
