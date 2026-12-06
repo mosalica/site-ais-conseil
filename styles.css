@@ -1,16 +1,24 @@
 /* Camara Conseil — feuille de style commune
    Site statique, aucune ressource externe, aucun traceur. */
 
+/* Pile claire et chaude par défaut (Crème chaude profonde, analyse du 5 déc).
+   L'accueil seul est sombre : voir le bloc body.accueil en fin de feuille. */
 :root {
   --marine: #0f2a43;
   --marine-clair: #17456e;
+  --marine-fonce: #0a1e30;
   --sarcelle: #0e7c7b;
+  --sarcelle-fonce: #0a6362;
   --sarcelle-clair: #e6f4f3;
-  --fond: #faf7f2;
-  --fond-doux: #f4eee3;
+  --cuivre: #7d5318;
+  --cuivre-grand: #96631f;
+  --fond: #f3ede1;
+  --fond-doux: #e9dfc9;
+  --surface: #fdfbf7;
   --texte: #1d2733;
   --texte-doux: #5f5a50;
-  --bord: #ddd3c0;
+  --bord: #d3c3a5;
+  --menthe: #7fd1cf;
   --rayon: 10px;
 }
 
@@ -24,13 +32,14 @@ body {
   line-height: 1.6;
 }
 
-a { color: var(--sarcelle); }
+a { color: var(--sarcelle-fonce); }
 a:hover { text-decoration: underline; }
 
 /* En-tête */
 .entete {
   background: var(--marine);
   color: #fff;
+  border-bottom: 1px solid var(--bord);
 }
 .entete .barre {
   max-width: 1080px;
@@ -61,6 +70,7 @@ nav.principale a:hover, nav.principale a.actif { color: #fff; text-decoration: u
 .bandeau {
   background: linear-gradient(135deg, var(--marine) 0%, var(--marine-clair) 100%);
   color: #fff;
+  border-bottom: 3px solid var(--sarcelle);
   padding: 56px 20px 48px;
   text-align: center;
 }
@@ -83,24 +93,26 @@ nav.principale a:hover, nav.principale a.actif { color: #fff; text-decoration: u
 
 /* Contenu */
 main { max-width: 1080px; margin: 0 auto; padding: 34px 20px 10px; }
-h1.page { color: var(--marine); font-size: 2rem; margin: 6px 0 4px; }
-h2 { color: var(--marine); font-size: 1.45rem; margin: 34px 0 10px; }
-h3 { color: var(--marine-clair); font-size: 1.12rem; margin: 18px 0 6px; }
+h1.page { color: var(--texte); font-size: 2rem; margin: 6px 0 4px; }
+h2 { color: var(--texte); font-size: 1.45rem; margin: 34px 0 10px; }
+h3 { color: var(--texte); font-size: 1.12rem; margin: 18px 0 6px; }
 p.lead { font-size: 1.08rem; color: var(--texte-doux); max-width: 780px; }
 
 .principe {
-  background: var(--sarcelle-clair);
+  background: linear-gradient(120deg, #123f3d, #0d2f33);
+  border: 1px solid #1f6a66;
   border-left: 5px solid var(--sarcelle);
   border-radius: 0 var(--rayon) var(--rayon) 0;
   padding: 18px 22px;
   margin: 26px 0;
   font-size: 1.06rem;
+  color: #cfe3f2;
 }
-.principe strong { color: var(--marine); }
+.principe strong { color: #fdfbf7; }
 
 .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 18px 0 8px; }
 .carte {
-  background: var(--fond-doux);
+  background: var(--surface);
   border: 1px solid var(--bord);
   border-radius: var(--rayon);
   padding: 20px 22px;
@@ -127,22 +139,24 @@ ol.etapes li, ul.sobre li { margin-bottom: 8px; }
 
 /* Formulaire */
 form.contact { max-width: 620px; }
-form.contact label { display: block; font-weight: 600; margin: 14px 0 4px; color: var(--marine); }
+form.contact label { display: block; font-weight: 600; margin: 14px 0 4px; color: var(--texte); }
 form.contact input, form.contact textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--bord);
   border-radius: var(--rayon);
   font: inherit;
-  background: #fff;
+  background: var(--surface);
+  color: var(--texte);
 }
 form.contact .bouton { margin-top: 18px; }
 .note { font-size: .92rem; color: var(--texte-doux); }
 
 /* Pied de page */
 .pied {
-  background: var(--marine);
+  background: var(--marine-fonce);
   color: #cfe3f2;
+  border-top: 1px solid var(--bord);
   margin-top: 44px;
   padding: 26px 20px;
   text-align: center;
@@ -160,7 +174,7 @@ form.contact .bouton { margin-top: 18px; }
 figure { margin: 22px 0; }
 figure img { max-width: 100%; height: auto; display: block; border-radius: var(--rayon); border: 1px solid var(--bord); }
 figcaption { font-size: .95rem; color: var(--texte-doux); margin-top: 8px; }
-figcaption strong { color: var(--marine); }
+figcaption strong { color: var(--texte); }
 
 /* Bloc terminal (sorties de démonstration, en vrai texte) */
 .terminal {
@@ -311,7 +325,7 @@ body.accueil .bandeau .descripteur { margin: 0 0 22px; }
   padding: 16px 10px 14px;
   text-align: center;
 }
-.compteur { font-size: 1.9rem; font-weight: 700; color: var(--marine); }
+.compteur { font-size: 1.9rem; font-weight: 700; color: var(--texte); }
 .chiffre-total { font-size: 1.15rem; color: var(--texte-doux); }
 .chiffre-legende { display: block; font-size: .88rem; color: var(--texte-doux); margin-top: 2px; }
 
@@ -374,7 +388,7 @@ body.accueil .bandeau .descripteur { margin: 0 0 22px; }
 .demo-etapes li.actif {
   border-color: var(--sarcelle);
   background: var(--sarcelle-clair);
-  color: var(--marine);
+  color: var(--sarcelle-fonce);
   font-weight: 600;
 }
 .demo-etapes li.fait::after { content: " ✓"; color: var(--sarcelle); font-weight: 700; }
@@ -402,11 +416,11 @@ ol.methode li {
   margin: 0 auto 12px;
   border: 3px solid var(--sarcelle);
   border-radius: 50%;
-  color: var(--marine);
+  color: var(--sarcelle-fonce);
   font-size: 1.4rem;
   font-weight: 700;
 }
-ol.methode li strong { color: var(--marine); }
+ol.methode li strong { color: var(--texte); }
 
 /* Responsive — accueil */
 @media (max-width: 960px) {
@@ -421,3 +435,20 @@ ol.methode li strong { color: var(--marine); }
   .collage { min-height: 200px; }
   .terminal-ecran { min-height: 16rem; }
 }
+
+/* ---- L'accueil seul est sombre (vitrine) ----
+   Si cette feuille est un jour liée à l'accueil, ces valeurs sombres
+   reprennent le dessus : le corps de l'accueil porte la classe accueil.
+   Les pages de lecture gardent la pile claire ci-dessus. */
+body.accueil {
+  --fond: #0a1e30;
+  --fond-doux: #0f2a43;
+  --surface: #122c44;
+  --texte: #f5efe4;
+  --texte-doux: #c3d2de;
+  --bord: #2c4a66;
+  --sarcelle-clair: #123f3d;
+}
+body.accueil a { color: var(--menthe); }
+body.accueil .demo-etapes li.actif { color: #a8e0de; }
+body.accueil .anneau { color: var(--menthe); }
