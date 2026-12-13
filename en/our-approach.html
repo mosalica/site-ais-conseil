@@ -1,78 +1,80 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Approach — Camara Conseil | Agents that refuse rather than obey blindly</title>
-<meta name="description" content="My approach: AI assistants managed like accounts with sensitive access — their own identity, minimal rights, human validation, a complete log. Your data stays with you, your defences tested under a mandate, OWASP Top 10 for Agentic Applications.">
-<link rel="stylesheet" href="../styles.css">
-</head>
-<body>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Method — Camara Conseil</title><meta name="description" content="My role is not to sell one more tool. It is to make these requirements demonstrable."><style>
+:root{--sable:#f3ede1;--marine:#0a1e30;--sarcelle:#14707a;--vif:#2a9d8f;--cuivre:#7d5318;--ocre:#c98a2d;--texte:#1c2b36;--doux:#5a6b76;--carte:#fdfbf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,serif;background:var(--sable);color:var(--texte)}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(rgba(10,30,48,.88),rgba(10,30,48,.55));backdrop-filter:blur(6px)}
+nav .logo{color:#f5efe4;font-weight:900;font-size:1.25rem;text-decoration:none}nav .logo span{color:#ffd98a}
+nav .liens a{color:#dbe7ef;text-decoration:none;margin-left:20px;font-size:.98rem}nav .liens a:hover{color:#ffd98a}
+.hero{position:relative;min-height:100vh;overflow:hidden;background:var(--marine)}
+.hero img.fond{position:absolute;inset:0;width:100%;height:114%;object-fit:cover;object-position:center 36%}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,48,.90) 0%,rgba(10,30,48,.58) 46%,rgba(10,30,48,.04) 80%)}
+.hero .contenu{position:relative;z-index:3;max-width:680px;padding:19vh 6vw 12vh;color:#f5efe4}
+.surtitre{letter-spacing:.22em;font-size:.76rem;color:#7fd1cf;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:1.08;margin:16px 0;text-shadow:0 3px 26px rgba(0,0,0,.45)}
+h1 .defile{color:#ffd98a}.hero p{color:#dbe7ef;font-size:1.14rem;max-width:540px;line-height:1.55}
+.bouton{display:inline-block;background:var(--ocre);color:#1c2b36;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;margin:8px 8px 0 0;border:1px solid var(--ocre)}
+.bouton.contour{background:transparent;color:#f5efe4;border-color:#7fd1cf}
+.feuille{position:absolute;z-index:2;width:14px;height:8px;border-radius:80% 0 80% 0;opacity:.75;animation:derive linear infinite}
+@keyframes derive{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(48vw,28vh) rotate(340deg)}}
+.frise{height:10px;background:repeating-linear-gradient(45deg,var(--ocre) 0 10px,transparent 10px 20px,var(--vif) 20px 30px,transparent 30px 40px)}
+section{max-width:1100px;margin:0 auto;padding:64px 24px}
+h2{font-size:clamp(1.8rem,3.8vw,2.6rem);margin:0 0 10px}h2 .accent{color:var(--sarcelle)}
+.lead{color:var(--doux);font-size:1.12rem;max-width:760px;line-height:1.55}
+.grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+.carte{background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:26px;line-height:1.55}
+.carte .num{font-size:2.1rem;font-weight:900;color:var(--ocre)}.carte h3{margin:8px 0}
+.bandeau{position:relative;border-radius:24px;overflow:hidden;margin:30px 0}.bandeau img{width:100%;display:block}
+.bandeau .legende{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,rgba(10,30,48,.92));color:#f5efe4;font-size:1.15rem}
+.demo{background:var(--marine);color:#f5efe4;border-radius:28px;padding:34px}
+.demo .lead{color:#c3d2de}.bascule{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.bascule button{border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;border:1px solid #7fd1cf;background:transparent;color:#f5efe4}
+.bascule button.actif{background:var(--ocre);color:#1c2b36;border-color:var(--ocre)}
+.ecran{background:#071626;border:1px solid #1d4b63;border-radius:18px;padding:24px;min-height:230px;line-height:1.6}
+.ecran .ligne{margin:8px 0}.verdict{font-weight:900}.rouge{color:#ff9d8a}.vert{color:#7fd1cf}.dore{color:#ffd98a}
+#arbre{display:grid;gap:1px;margin:26px auto;max-width:940px;background:radial-gradient(ellipse at 50% 30%,#fbf6ea,#f3ede1 72%);border-radius:28px;padding:18px;box-shadow:inset 0 0 0 1px #e3d9c4}
+.tuile{aspect-ratio:1;border-radius:3px;opacity:0;transform:scale(.4);transition:opacity .5s,transform .5s;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.tuile.poses{opacity:1;transform:scale(1)}
+#histoire{background:var(--carte);border:1px solid #e3d9c4;border-left:6px solid var(--ocre);border-radius:14px;padding:18px 22px;min-height:70px;line-height:1.55}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.chiffre{background:var(--marine);color:#f5efe4;border-radius:18px;padding:26px;text-align:center}
+.chiffre .n{font-size:2.5rem;font-weight:900;color:#7fd1cf}.chiffre p{color:#c3d2de}
+.question{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:18px 22px;margin:12px 0}
+.question button{margin:8px 8px 0 0;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid var(--sarcelle);background:#fff;font-weight:700}
+.question button.choisi{background:var(--sarcelle);color:#fff}
+#score{font-size:1.2rem;font-weight:900;color:var(--cuivre)}
+details{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:16px 22px;margin:10px 0;line-height:1.55}
+summary{font-weight:900;cursor:pointer}
+.final{text-align:center;padding:80px 24px;background:var(--marine);color:#f5efe4}.final h2{color:#ffd98a}
+footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer a{color:#7fd1cf}
+@media(max-width:820px){.grille3,.chiffres{grid-template-columns:1fr}nav .liens{display:none}.hero .voile{background:linear-gradient(rgba(10,30,48,.86),rgba(10,30,48,.38))}}
+@media(prefers-reduced-motion:reduce){.feuille{animation:none}html{scroll-behavior:auto}}
 
-<header class="entete">
-  <div class="barre">
-    <a class="logo" href="index.html">Camara <span>Conseil</span></a>
-    <div class="langue"><a href="../notre-approche.html">FR</a> | <a href="our-approach.html" class="actif">EN</a></div>
-  </div>
-  <nav class="principale">
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="data-ai.html">Your Data & AI</a>
-    <a href="method-demo.html">Method & Demo</a>
-    <a href="our-approach.html" class="actif">My approach</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
+.temps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.temps button{text-align:left;background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:24px;cursor:pointer;font-family:Georgia,serif;font-size:1rem;line-height:1.5}
+.temps button.actif{border-color:var(--ocre);box-shadow:0 0 0 2px var(--ocre)}
+.temps .num{font-size:2rem;font-weight:900;color:var(--ocre)}
+.exergue{font-size:clamp(1.4rem,3vw,2rem);line-height:1.4;max-width:860px}
+@media(max-width:820px){.temps{grid-template-columns:1fr}}
 
-<main>
-  <h1 class="page">My approach</h1>
-  <p class="lead">Before any project, I set the framework: what the assistant can see, what it may do on its own, and what always requires your decision. You stay in control, the assistant prepares the work — and everything it does can be checked. Here is how, in practice.</p>
-
-  <div class="principe">
-    <strong>My founding principle:</strong> the agent never replaces the human. It serves the human: it lightens their work by automating certain tasks, and always leaves the human in charge of decisions.
-  </div>
-
-  <figure>
-    <img src="../images/reseau-confiance.png" alt="A screen showing a network of linked portraits: green checks for verified access, a red warning for anything out of bounds.">
-    <figcaption><strong>Every assistant has its own identity, every access is verified.</strong> A green check when it's allowed, a flag when it steps out of bounds — and always a human deciding.</figcaption>
-  </figure>
-
-  <h2>The foundation: five guardrails, before any feature</h2>
-  <p>In short, I manage every assistant like an account with sensitive access: I know who it is, what it is allowed to do, and I keep a record of everything it does. These five guardrails are in place before the assistant touches anything at your business:</p>
-  <ul class="sobre">
-    <li><strong>1. Its own identity per assistant</strong> — each one has its own name and its own access: you always know which one did what, like an employee with their own badge.</li>
-    <li><strong>2. Minimal rights, declared in advance</strong> — each assistant can only reach the precise list of tools and documents you approved. Nothing else, never by default.</li>
-    <li><strong>3. Classified actions</strong> — what the assistant may do on its own, what requires your approval, what is forbidden. Written down before the start, not discovered afterwards.</li>
-    <li><strong>4. Human validation for the sensitive</strong> — paying, sending, changing, testing your defences: anything that matters goes through a human who decides. The assistant prepares; it does not decide.</li>
-    <li><strong>5. A complete log</strong> — everything is recorded, and you can review it: who did what, when, with which data.</li>
-  </ul>
-  <p>The result: an assistant that refuses what falls outside its scope — including an instruction hidden in a document — rather than obeying blindly. <a href="method-demo.html#demo-fraude">See the refusal in action in the demo</a>.</p>
-
-  <h2>Your data stays with you — you keep the keys</h2>
-  <p>My agents are deployed at your place, in your systems: your data stays with you, you keep the keys. The assessment gives you the one-page sovereignty sheet — where your data lives, who you depend on, who keeps the keys. <a href="data-ai.html">See how I protect your data</a>.</p>
-
-  <h2 id="red-team">I test your defences by playing the attacker — under a mandate, with a human deciding</h2>
-  <p>Thinking like an adversary is the best way to find your weaknesses before fraudsters do — provided it is done within a written scope, with a human deciding at each step. In practice: I observe only (what is called reconnaissance), never autonomous exploitation; the test runs on a copy of your systems, never on your real tools without your written approval; then I sort alerts by severity and fix them with you.</p>
-  <p>In the lab, using fictitious examples: <strong>62 tests passed out of 62</strong> when I play the attacker, <strong>18 out of 18</strong> for alert triage. No test on your real systems without your written approval setting the scope.</p>
-
-  <h2>The OWASP Top 10 for Agentic Applications (2026), my checking framework</h2>
-  <p>My method answers the risks in the OWASP Top 10 for Agentic Applications (2026 edition, published on 9 December 2025) — the reference list of the risks of agents that plan, remember, call tools and act with delegated authority. My guardrails answer three of those risks directly: goal hijacking through an instruction hidden in a document (ASI01), tool misuse and exploitation (ASI02), and identity and privilege abuse (ASI03) — hence out-of-scope refusal, least-privilege role access, human validation, and logging.</p>
-  <p>My method also converges with the seven principles the ANSSI published to secure agentic AI systems: authorisation checked outside the model with refusal by default, classified actions with human approval for the sensitive ones, and verifiable logs.</p>
-  <p class="note">This is alignment, not certification: OWASP does not certify. I use this list as a checking framework, and I state honestly what is in place and what still needs to be put in place at your business. Four risks are covered in the lab, five are partial, and one gap is named — I show you, line by line, where the method stands.</p>
-
-  <h2>Where to start</h2>
-  <p>The starting point is the <a href="services.html">AI &amp; Sensitive Data Assessment</a>: in 3 to 5 days, you know what your AI can see — and what it must never see — with written guardrails and the one-page sovereignty sheet you keep. Tailored quote depending on size, credited toward your first deployment, once per client.</p>
-  <p><a class="bouton" href="method-demo.html">See the demo</a></p>
-  <p><a class="bouton" href="contact.html">Request a first 15-minute call</a></p>
-  <p>I work remotely, in English and French, with businesses in North America (Quebec–Montreal), Europe and Africa — and, since the work is remote, anywhere in the world.</p>
-</main>
-
-<footer class="pied">
-  <p class="sig">Adopt. Innovate. Secure.</p>
-  <p>Camara Conseil — Cybersecurity & AI consulting — Based in Dieppe (New Brunswick), working with businesses in North America (Quebec–Montreal), Europe and Africa.<br>
-  <a href="contact.html">Contact me</a> · <a href="https://www.linkedin.com/company/camaraconseil/">LinkedIn</a> · <a href="https://www.facebook.com/camaraconseil">Facebook</a> · <a href="https://www.instagram.com/camaraconseil.ca/">Instagram</a></p>
-</footer>
-
-</body>
-</html>
+.presentation{display:grid;grid-template-columns:168px 1fr;gap:30px;align-items:center;background:var(--carte);border:1px solid #e3d9c4;border-radius:28px;padding:34px}
+.presentation img{width:168px;height:168px;object-fit:cover;border-radius:50%;border:3px solid var(--ocre)}
+.presentation p{line-height:1.65;font-size:1.12rem}@media(max-width:820px){.presentation{grid-template-columns:1fr;text-align:center}.presentation img{margin:0 auto}}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grille{grid-template-columns:1fr}}
+form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}input[type=email]{padding:14px 18px;border-radius:999px;border:1px solid #cbbfa5;min-width:280px;font-size:1rem}
+</style></head><body><nav><a class="logo" href="index.html">Camara <span>Conseil</span></a><div class="liens"><a href="index.html#demo">Demos</a><a href="our-approach.html">Method</a><a href="services.html">Services</a><a href="guide.html">Free guide</a><a href="about.html#contact">Contact</a><a href="../index.html">FR</a></div></nav>
+<header class="hero"><img class="fond" src="../arbre-facettes.webp" alt="Tree of life in facets"><div class="voile"></div>
+<div class="contenu"><div class="surtitre">Method</div><h1>My role is not to sell one more tool. <span class="defile">It is to make these requirements demonstrable.</span></h1>
+<p>The registry, the logged refusal, the sealed approval, the trace without content.</p></div></header><div class="frise"></div>
+<section><h2>Four steps, <span class="accent">one thread</span></h2><p class="lead">Nothing acts without being registered, and the human always decides.</p>
+<div class="grille"><div class="carte"><strong>1. The mandate.</strong><p>Mission, scope, deadline, and the name of the human who owns the decision. Without a mandate, the assistant does not exist.</p></div>
+<div class="carte"><strong>2. The registry.</strong><p>Every agent, every non-human identity, inventoried. How many do you have, and where are they?</p></div>
+<div class="carte"><strong>3. Sealed approval.</strong><p>The approval binds the exact action and parameters. Single use, expiry, approver never the proposing agent.</p></div>
+<div class="carte"><strong>4. Logged refusal.</strong><p>When conditions are not met, the tool is refused — and the refusal is traced, naming who, when, and by what criteria.</p></div></div>
+<p class="exergue">“Professional responsibility cannot be delegated to a technological tool.”</p>
+<p class="lead">Ordre des CPA du Québec, AI guide, December 8, 2026. My method converges with this requirement. Convergence cited, never certification.</p><div class="chiffres"><div class="chiffre"><div class="n">97/97</div><p>tests passed in the lab, on fake documents</p></div>
+<div class="chiffre"><div class="n">62</div><p>attack scenarios, all blocked</p></div>
+<div class="chiffre"><div class="n">0</div><p>payments without human approval</p></div></div>
+<p class="lead">Two keyrings, never one: an agent identity key never signs its own delegation. The wall under the agent: human-signed rules, enforced without the agent's cooperation. The trace without content: prove what happened, without keeping what was said.</p></section>
+<div class="final"><h2>Your tile has its place in the tree.</h2><p>A first 15-minute call, remotely, no commitment.</p><a class="bouton" href="mailto:contact@camaraconseil.ca">Book the 15-minute call</a></div><footer>Camara Conseil — Dieppe, New Brunswick · North America (Québec–Montréal), Europe, Africa<br>
+<a href="mailto:contact@camaraconseil.ca">contact@camaraconseil.ca</a> · <a href="https://www.linkedin.com/company/camaraconseil/">LinkedIn</a> · <a href="https://www.facebook.com/camaraconseil">Facebook</a> · <a href="https://www.instagram.com/camaraconseil.ca/">Instagram</a><br>
+The agent never replaces the human. It lightens their tasks and always leaves the human to decide.</footer></body></html>
