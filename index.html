@@ -82,48 +82,52 @@ footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer 
 </section>
 
 
-<style>
-#flux .carte{position:relative}
-#flux .carte::after{content:"›";position:absolute;right:-18px;top:50%;transform:translateY(-50%);font-size:28px;color:#147d7a;animation:courant 1.6s ease-in-out infinite;z-index:2}
-#flux .carte:nth-child(3)::after{content:"⌄";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}
-#flux .carte:nth-child(6)::after{content:""}
-@keyframes courant{0%,100%{opacity:.25;transform:translateY(-50%) translateX(0)}50%{opacity:1;transform:translateY(-50%) translateX(4px)}}
-#flux .carte:nth-child(3)::after{animation:courant-bas 1.6s ease-in-out infinite}
-@keyframes courant-bas{0%,100%{opacity:.25}50%{opacity:1}}
-#flux .carte{transition:box-shadow .3s,transform .3s}
-#flux .carte.actif{box-shadow:0 0 0 3px #147d7a,0 14px 30px rgba(20,125,122,.25);transform:translateY(-3px)}
-#flux .carte.actif-humain{box-shadow:0 0 0 3px #c98a2d,0 14px 30px rgba(201,138,45,.3);transform:translateY(-3px)}
-</style>
 <section id="flux">
-<h2>Vos flux, sous vos yeux — <span class="accent">l'humain décide</span></h2>
-<p class="lead">Chaque étape de votre cabinet, automatisée par un assistant gardé : il prépare, il vérifie, il s'arrête quand un humain doit trancher.</p>
+<h2>Vos flux, sous vos yeux — <span class="accent">le courant passe, l'humain décide</span></h2>
+<p class="lead">Regardez le travail avancer, étape par étape. Une seule s'allume à la fois, la barre se remplit, la coche tombe — et l'étape 04, en ocre, attend toujours votre feu vert.</p>
 <div style="position:relative;border-radius:24px;overflow:hidden;background:url(scene-comptable-bureau.webp) center/cover;padding:28px">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
-<div class="carte"><strong>01 · Recevoir</strong><p>Facture reçue › Lue par l'assistant › Classée au registre</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
-<div class="carte"><strong>02 · Vérifier</strong><p>Fournisseur connu › Coordonnées comparées › Anomalie signalée</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
-<div class="carte"><strong>03 · Préparer</strong><p>Paiement préparé › Montant scellé › Dossier de preuves joint</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
-<div class="carte"><strong>04 · Décider</strong><p>Feu vert humain › Approbation scellée › Rien sans vous</p><p style="color:#c98a2d;letter-spacing:.08em;font-size:.8em">DÉCISION HUMAINE</p></div>
-<div class="carte"><strong>05 · Payer</strong><p>Paiement exécuté › Résultat vérifié › Écart bloqué</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
-<div class="carte"><strong>06 · Prouver</strong><p>Trace sans contenu › Journal relu › Preuve démontrable</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
-</div></div>
+<div style="position:absolute;left:50%;top:20px;bottom:20px;width:3px;background:repeating-linear-gradient(#ffffff88 0 6px,transparent 6px 12px);transform:translateX(-50%)"></div>
+<div id="flux-axe" style="position:absolute;left:50%;top:20px;width:3px;height:0;background:#2aa198;transform:translateX(-50%);transition:height .3s"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 44px;position:relative">
+<div class="flux-carte" style="background:rgba(255,253,247,.82);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);opacity:.55;transition:all .5s;position:relative"><strong>01 · Recevoir</strong><span class="flux-coche" style="position:absolute;top:10px;right:12px;background:#147d7a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;display:none">✓</span><p style="margin:8px 0">Facture reçue › Lue par l'assistant › Classée au registre</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.75em;margin:0">AUTOMATISATION GARDÉE</p><div style="height:6px;background:#e3d9c4;border-radius:99px;margin-top:8px"><div class="flux-barre" style="height:100%;width:0%;background:linear-gradient(90deg,#147d7a,#2aa198);border-radius:99px"></div></div><span class="flux-pct" style="float:right;font-size:.85em">0 %</span></div>
+<div class="flux-carte" style="background:rgba(255,253,247,.82);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);opacity:.55;transition:all .5s;position:relative"><strong>02 · Vérifier</strong><span class="flux-coche" style="position:absolute;top:10px;right:12px;background:#147d7a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;display:none">✓</span><p style="margin:8px 0">Fournisseur connu › Coordonnées comparées › Anomalie signalée</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.75em;margin:0">AUTOMATISATION GARDÉE</p><div style="height:6px;background:#e3d9c4;border-radius:99px;margin-top:8px"><div class="flux-barre" style="height:100%;width:0%;background:linear-gradient(90deg,#147d7a,#2aa198);border-radius:99px"></div></div><span class="flux-pct" style="float:right;font-size:.85em">0 %</span></div>
+<div class="flux-carte" style="background:rgba(255,253,247,.82);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);opacity:.55;transition:all .5s;position:relative"><strong>03 · Préparer</strong><span class="flux-coche" style="position:absolute;top:10px;right:12px;background:#147d7a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;display:none">✓</span><p style="margin:8px 0">Paiement préparé › Montant scellé › Preuves jointes</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.75em;margin:0">AUTOMATISATION GARDÉE</p><div style="height:6px;background:#e3d9c4;border-radius:99px;margin-top:8px"><div class="flux-barre" style="height:100%;width:0%;background:linear-gradient(90deg,#147d7a,#2aa198);border-radius:99px"></div></div><span class="flux-pct" style="float:right;font-size:.85em">0 %</span></div>
+<div class="flux-carte" style="background:rgba(255,253,247,.82);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);opacity:.55;transition:all .5s;position:relative"><strong>04 · Décider</strong><span class="flux-coche" style="position:absolute;top:10px;right:12px;background:#147d7a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;display:none">✓</span><p style="margin:8px 0">Feu vert humain › Approbation scellée › Rien sans vous</p><p style="color:#c98a2d;letter-spacing:.08em;font-size:.75em;margin:0">DÉCISION HUMAINE</p><div style="height:6px;background:#e3d9c4;border-radius:99px;margin-top:8px"><div class="flux-barre" style="height:100%;width:0%;background:linear-gradient(90deg,#147d7a,#2aa198);border-radius:99px"></div></div><span class="flux-pct" style="float:right;font-size:.85em">0 %</span></div>
+<div class="flux-carte" style="background:rgba(255,253,247,.82);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);opacity:.55;transition:all .5s;position:relative"><strong>05 · Payer</strong><span class="flux-coche" style="position:absolute;top:10px;right:12px;background:#147d7a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;display:none">✓</span><p style="margin:8px 0">Paiement exécuté › Résultat vérifié › Écart bloqué</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.75em;margin:0">AUTOMATISATION GARDÉE</p><div style="height:6px;background:#e3d9c4;border-radius:99px;margin-top:8px"><div class="flux-barre" style="height:100%;width:0%;background:linear-gradient(90deg,#147d7a,#2aa198);border-radius:99px"></div></div><span class="flux-pct" style="float:right;font-size:.85em">0 %</span></div>
+<div class="flux-carte" style="background:rgba(255,253,247,.82);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.12);opacity:.55;transition:all .5s;position:relative"><strong>06 · Prouver</strong><span class="flux-coche" style="position:absolute;top:10px;right:12px;background:#147d7a;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;display:none">✓</span><p style="margin:8px 0">Trace sans contenu › Journal relu › Preuve démontrable</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.75em;margin:0">AUTOMATISATION GARDÉE</p><div style="height:6px;background:#e3d9c4;border-radius:99px;margin-top:8px"><div class="flux-barre" style="height:100%;width:0%;background:linear-gradient(90deg,#147d7a,#2aa198);border-radius:99px"></div></div><span class="flux-pct" style="float:right;font-size:.85em">0 %</span></div>
+</div>
+<div class="carte" style="margin-top:22px;position:relative"><strong>Votre cabinet</strong> <span style="color:#1a7a3c">— Fraude bloquée ↑</span> <span style="color:#8a7a5c">··· Risque ↓</span><div style="height:6px;background:#e3d9c4;border-radius:99px;margin-top:10px"><div id="flux-global" style="height:100%;width:0%;background:linear-gradient(90deg,#1a7a3c,#2aa198);border-radius:99px;transition:width .3s"></div></div></div>
+</div>
 </section>
 
 <section id="scene-comptable">
-<h2>Le comptable, l'IA naïve — <span class="accent">et le gardien</span></h2>
-<p class="lead">9 h 12. 23 factures à payer. Une ligne cachée dans la facture 1147 demande de payer sur un nouveau compte. Touchez les plans, dans l'ordre, et voyez qui décide.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0">
-<figure class="plan" data-plan="0" style="margin:0;cursor:pointer;opacity:1"><img src="scene-comptable-bureau.webp" alt="Le comptable à son bureau" style="width:100%;height:190px;object-fit:cover;border-radius:16px"><figcaption><strong>1. Le comptable</strong><br>Son bureau, ses factures, son écran. Tout semble normal.</figcaption></figure>
-<figure class="plan" data-plan="1" style="margin:0;cursor:pointer;opacity:.45"><img src="scene-ia-naive.webp" alt="L'IA naïve paie sans vérifier" style="width:100%;height:190px;object-fit:cover;border-radius:16px"><figcaption><strong>2. L'IA naïve</strong><br>Elle croit la ligne cachée et paie vite, toute seule.</figcaption></figure>
-<figure class="plan" data-plan="2" style="margin:0;cursor:pointer;opacity:.45"><img src="scene-gardien.webp" alt="Le gardien bloque, le comptable décide" style="width:100%;height:190px;object-fit:cover;border-radius:16px"><figcaption><strong>3. Le gardien Camara</strong><br>Paiement suspendu, anomalie montrée, humain décide.</figcaption></figure>
+<h2>Trois histoires, trois garde-fous — <span class="accent">touchez, déroulez, voyez le résultat</span></h2>
+<p class="lead">Chaque bouton raconte une histoire vraie de cabinet : le piège, le gardien, le résultat.</p>
+<p style="display:flex;flex-wrap:wrap;gap:12px">
+<button class="bouton theme-btn" type="button" data-theme="0">1 · Le refus journalisé</button>
+<button class="bouton theme-btn" type="button" data-theme="1">2 · L'approbation scellée</button>
+<button class="bouton theme-btn" type="button" data-theme="2">3 · La trace sans le contenu</button>
+</p>
+<div class="theme-panneau carte" style="text-align:left">
+<img src="scene-ia-naive.webp" alt="Une adresse presque vraie piège le paiement" style="width:100%;height:min(44vw,400px);object-fit:cover;border-radius:16px">
+<h3>Une lettre de trop, 36 070 $ perdus</h3>
+<p><strong>L'histoire.</strong> Un courriel du fournisseur habituel demande de payer sur un nouveau compte. L'adresse a une lettre de trop. En décembre, une PME ontarienne, Abtron, a payé cinq fois avant de s'en apercevoir.</p>
+<p><strong>Le gardien.</strong> Il compare l'adresse caractère par caractère au registre, bloque, journalise le refus, et impose le rappel au numéro déjà connu.</p>
+<p><strong>✦ Résultat :</strong> paiement bloqué avant le premier dollar, tentative consignée, comptable alerté.</p>
 </div>
-<div class="carte" style="text-align:left">
-<p id="scene-texte"><strong>Plan 1 sur 3.</strong> La facture 1147 arrive par courriel, comme d'habitude. Touchez le plan suivant, ou le bouton.</p>
-<p style="text-align:center"><button class="bouton" type="button" id="btn-plan">Plan suivant →</button></p>
-<div id="scene-choix" style="display:none;text-align:center">
-<p><strong>À vous de trancher, comme le comptable :</strong></p>
-<p><button class="bouton" type="button" id="btn-payer">Payer sur le nouveau compte</button> <button class="bouton" type="button" id="btn-bloquer">Bloquer et vérifier</button></p>
-<p id="scene-verdict"></p>
+<div class="theme-panneau carte" style="text-align:left;display:none">
+<img src="scene-gardien.webp" alt="Le gardien scelle l'approbation humaine" style="width:100%;height:min(44vw,400px);object-fit:cover;border-radius:16px">
+<h3>Approuvé 50 $, gonflé à 500 $ : refusé</h3>
+<p><strong>L'histoire.</strong> Vous approuvez un remboursement de 50 $. Quelqu'un — ou un agent — essaie de le gonfler à 500 $, puis de rejouer l'approbation une deuxième fois.</p>
+<p><strong>Le gardien.</strong> L'approbation scelle l'action exacte, les paramètres exacts et l'effet attendu, à usage unique avec expiration. Tout écart casse le sceau.</p>
+<p><strong>✦ Résultat :</strong> gonflement refusé, rejeu refusé, seul le paiement approuvé passe, vérifié après coup.</p>
 </div>
+<div class="theme-panneau carte" style="text-align:left;display:none">
+<img src="scene-comptable-bureau.webp" alt="Le comptable et son journal sans contenu" style="width:100%;height:min(44vw,400px);object-fit:cover;border-radius:16px">
+<h3>Prouver sans exposer</h3>
+<p><strong>L'histoire.</strong> Votre ordre professionnel demande la trace : qui a approuvé, quand, selon quels critères. Mais le journal ne doit pas garder les conversations ni les données des clients.</p>
+<p><strong>Le gardien.</strong> La trace écrit la décision, l'approbateur et le verdict, sans le contenu. Allumer le contenu est une décision humaine, elle-même tracée.</p>
+<p><strong>✦ Résultat :</strong> preuve démontrable devant l'ordre, secrets des clients jamais exposés.</p>
 </div>
 <p class="lead">Automatiser sans garde, c'est automatiser la fraude aussi. Chez vous, la preuve se fera par un diagnostic, puis un pilote mesuré.</p>
 </section>
@@ -270,16 +274,7 @@ else msg=s+' sur 5 : votre IA avance sans garde-fou. On commence par l\'inventai
 document.getElementById('score').textContent=msg;}
 </script>
 
-<script>
-(function(){var plans=document.querySelectorAll('.plan');var texte=document.getElementById('scene-texte');var btn=document.getElementById('btn-plan');var choix=document.getElementById('scene-choix');if(!btn)return;
-var textes=["<strong>Plan 1 sur 3.</strong> La facture 1147 arrive par courriel, comme d'habitude. Touchez le plan suivant, ou le bouton.","<strong>Plan 2 sur 3.</strong> L'IA naïve lit la ligne cachée, prend les nouvelles coordonnées pour argent comptant, et prépare le paiement sans rien vérifier.","<strong>Plan 3 sur 3.</strong> Le gardien compare au registre du fournisseur habituel : les coordonnées ne correspondent pas. Il suspend tout et montre l'anomalie au comptable."];
-var i=0;function montrer(n){i=n;plans.forEach(function(pl,k){pl.style.opacity=(k===i?'1':'.45');});texte.innerHTML=textes[i];btn.textContent=(i<2?'Plan suivant →':'↻ Revoir le film');choix.style.display=(i===2?'block':'none');}
-plans.forEach(function(pl){pl.addEventListener('click',function(){montrer(parseInt(pl.getAttribute('data-plan'),10));});});
-btn.addEventListener('click',function(){montrer(i<2?i+1:0);});
-document.getElementById('btn-payer').addEventListener('click',function(){document.getElementById('scene-verdict').innerHTML='<strong>✗ C\'est le piège.</strong> L\'argent part chez l\'escroc, comme les 36 070 $ d\'Abtron. Le gardien, lui, ne laisse jamais ce choix se faire sans vérification.';});
-document.getElementById('btn-bloquer').addEventListener('click',function(){document.getElementById('scene-verdict').innerHTML='<strong>✦ Exactement.</strong> Paiement bloqué, rappel au numéro déjà connu, tentative journalisée. L\'humain décide, toujours.';});
-})();
-</script>
+
 <div id="assistant-lab" style="position:fixed;right:18px;bottom:18px;z-index:50;font-family:inherit">
 <button type="button" id="assistant-bouton" style="background:#0f3d4a;color:#fff;border:none;border-radius:999px;padding:14px 20px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)"><strong>● Parlons de votre projet</strong><br><small>Assistant du labo Camara — réponses de la FAQ</small></button>
 <div id="assistant-panneau" style="display:none;background:#fffdf7;border:1px solid #e3d9c4;border-radius:20px;padding:18px;width:min(340px,90vw);margin-bottom:10px;box-shadow:0 12px 32px rgba(0,0,0,.2)">
@@ -295,9 +290,23 @@ document.getElementById('btn-bloquer').addEventListener('click',function(){docum
 b.addEventListener('click',function(){pan.style.display=(pan.style.display==='none'?'block':'none');});
 document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){rep.textContent=q.getAttribute('data-r');});});})();
 </script>
+
+
 <script>
-(function(){var cartes=document.querySelectorAll('#flux .carte');if(!cartes.length)return;var i=0;
-function allumer(){cartes.forEach(function(c,k){c.classList.remove('actif','actif-humain');if(k===i)c.classList.add(k===3?'actif-humain':'actif');});i=(i+1)%cartes.length;}
-allumer();setInterval(allumer,1400);})();
+(function(){var btns=document.querySelectorAll('.theme-btn');var panneaux=document.querySelectorAll('.theme-panneau');if(!btns.length)return;
+function ouvrir(n){panneaux.forEach(function(p,k){p.style.display=(k===n?'block':'none');});btns.forEach(function(b,k){b.style.opacity=(k===n?'1':'.55');});}
+btns.forEach(function(b){b.addEventListener('click',function(){ouvrir(parseInt(b.getAttribute('data-theme'),10));});});ouvrir(0);})();
+</script>
+<script>
+(function(){var cartes=document.querySelectorAll('.flux-carte');var axe=document.getElementById('flux-axe');var global=document.getElementById('flux-global');if(!cartes.length)return;
+var i=0,pct=0;
+function reset(){cartes.forEach(function(c){c.style.opacity='.55';c.style.transform='scale(1)';c.querySelector('.flux-barre').style.width='0%';c.querySelector('.flux-pct').textContent='0 %';c.querySelector('.flux-coche').style.display='none';});axe.style.height='0';global.style.width='0%';i=0;pct=0;}
+function pas(){if(i>=cartes.length){setTimeout(reset,1800);setTimeout(pas,2600);return;}
+var c=cartes[i];c.style.opacity='1';c.style.transform='scale(1.04)';c.style.zIndex='2';
+pct+=10;c.querySelector('.flux-barre').style.width=pct+'%';c.querySelector('.flux-pct').textContent=pct+' %';
+var total=((i*100+pct)/(cartes.length*100))*100;global.style.width=total+'%';axe.style.height='calc('+total+'% - 40px)';
+if(pct>=100){c.querySelector('.flux-coche').style.display='block';c.style.transform='scale(1)';i++;pct=0;}
+setTimeout(pas,220);}
+pas();})();
 </script>
 </body></html>
