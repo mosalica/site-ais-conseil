@@ -452,3 +452,15 @@ body.accueil {
 body.accueil a { color: var(--menthe); }
 body.accueil .demo-etapes li.actif { color: #a8e0de; }
 body.accueil .anneau { color: var(--menthe); }
+
+/* Panneau d'appel vers la démo interactive (page Méthode et démo) */
+.panneau-demo {
+  background: linear-gradient(120deg, var(--marine-fonce), var(--marine));
+  color: #f5efe4;
+  border-radius: var(--rayon);
+  padding: 22px 24px;
+  margin: 22px 0 6px;
+}
+.panneau-demo h2 { color: #fff; margin: 0 0 6px; }
+.panneau-demo p { margin: 0 0 14px; color: #c3d2de; }
+.panneau-demo .bouton { margin-right: 10px; }
