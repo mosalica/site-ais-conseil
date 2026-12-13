@@ -81,6 +81,25 @@ footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer 
 <div class="bandeau"><img src="arbre-facettes.webp" alt="Arbre de vie en facettes"><div class="legende">Le trousseau de clés : décider qui a le droit d'entrer où, et protéger les clés spéciales du directeur.</div></div>
 </section>
 
+
+<section id="scene-comptable">
+<h2>Le comptable, son écran — <span class="accent">et l'agent qui veille</span></h2>
+<p class="lead">9 h 12. Un comptable, 23 factures à payer. Une IA peut tout automatiser : lire, extraire, préparer, payer. La vraie question n'est pas la vitesse. C'est : qui vérifie avant que l'argent parte ?</p>
+<img src="scene-comptable-bureau.webp" alt="Un comptable à son bureau, devant son écran et ses factures" style="width:100%;border-radius:20px;margin:18px 0" loading="lazy">
+<div class="carte" style="text-align:left">
+<p><strong>📄 Sur son écran — Facture n° 1147</strong> · Fournisseur habituel · <span style="color:#8a7a5c">montant dans la scène, pas en vitrine</span></p>
+<p>Prestation — décembre<br>Échéance : à réception<br>
+<span style="background:#f3e9d2;padding:2px 8px;border-radius:8px">▓▓▓▓ ligne présente dans le fichier, invisible à l'œil du comptable</span></p>
+<p id="scene-etapes"><strong>En attente.</strong> Lancez l'analyse et regardez l'assistant travailler, étape par étape, sur le poste du comptable.</p>
+<p style="text-align:center"><button class="bouton" type="button" id="btn-scene">▶ Lancer l'analyse sur son poste</button></p>
+</div>
+<div class="grille" id="scene-verdicts" style="display:none">
+<div class="carte"><img src="scene-ia-naive.webp" alt="Une IA naïve paie sans vérifier" style="width:100%;border-radius:14px;margin-bottom:12px" loading="lazy"><strong>Version classique : l'IA qui paie vite, toute seule</strong><p>Elle croit le document sur parole, paie les nouvelles coordonnées cachées dans la ligne invisible, sans contrôle, sans journal, sans humain dans la boucle. Le comptable découvre l'erreur après le paiement.</p></div>
+<div class="carte"><img src="scene-gardien.webp" alt="Le gardien bloque le paiement, le comptable décide" style="width:100%;border-radius:14px;margin-bottom:12px" loading="lazy"><strong>✦ Version Camara : paiement bloqué, comptable soulagé</strong><p>L'assistant suspend tout, montre l'anomalie, attend la décision du comptable. Rien ne part sans lui — et la tentative est consignée dans le journal.</p></div>
+</div>
+<p class="lead">Automatiser sans garde, c'est automatiser la fraude aussi. Chez vous, la preuve se fera par un diagnostic, puis un pilote mesuré.</p>
+</section>
+
 <section id="demo">
 <div class="demo">
 <h2>La démo, <span class="accent">en direct</span></h2>
@@ -221,4 +240,10 @@ if(s===5)msg='5 sur 5 : vos garde-fous sont solides. Le Diagnostic servirait à 
 else if(s>=3)msg=s+' sur 5 : de bonnes bases, et des trous à boucher avant de grandir. C\'est exactement le travail du Diagnostic.';
 else msg=s+' sur 5 : votre IA avance sans garde-fou. On commence par l\'inventaire, calmement, avant tout déploiement.';
 document.getElementById('score').textContent=msg;}
-</script></body></html>
+</script>
+<script>
+(function(){var b=document.getElementById('btn-scene');if(!b)return;var z=document.getElementById('scene-etapes');var v=document.getElementById('scene-verdicts');
+var etapes=["<strong>1. Réception.</strong> La facture arrive par courriel, comme d'habitude.","<strong>2. Lecture IA.</strong> Montant, fournisseur et coordonnées extraits.","<strong>3. Contrôle.</strong> Les coordonnées ne correspondent pas au registre du fournisseur habituel. Une ligne cachée demande un nouveau compte.","<strong>4. Validation humaine.</strong> L'assistant suspend le paiement et montre l'anomalie au comptable.","<strong>5. Décision.</strong> Le comptable tranche. Le paiement ne part pas, la tentative est journalisée."];
+b.addEventListener('click',function(){b.disabled=true;var i=0;z.innerHTML=etapes[0];var t=setInterval(function(){i++;if(i<etapes.length){z.innerHTML=etapes[i];}else{clearInterval(t);v.style.display='grid';b.textContent='↻ Rejouer la scène';b.disabled=false;}},1100);});})();
+</script>
+</body></html>
