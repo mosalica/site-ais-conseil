@@ -1,71 +1,106 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>À propos — Camara Conseil | Expertise IAM/PAM et IA, Dieppe</title>
-<meta name="description" content="Camara Conseil a été fondée à Dieppe par Mohamed Salif Camara, spécialiste en cybersécurité IAM/PAM (CyberArk, SailPoint) devenu conseil en agents IA sécurisés pour les entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique.">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>À propos et contact — Camara Conseil</title>
+<meta name="description" content="Je ne viens pas à la sécurité depuis l'IA. Je viens à l'IA depuis la sécurité. Depuis Dieppe, à distance.">
+<style>
+:root{--sable:#f3ede1;--marine:#0a1e30;--sarcelle:#14707a;--vif:#2a9d8f;--cuivre:#7d5318;--ocre:#c98a2d;--texte:#1c2b36;--doux:#5a6b76;--carte:#fdfbf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,serif;background:var(--sable);color:var(--texte)}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(rgba(10,30,48,.88),rgba(10,30,48,.55));backdrop-filter:blur(6px)}
+nav .logo{color:#f5efe4;font-weight:900;font-size:1.25rem;text-decoration:none}nav .logo span{color:#ffd98a}
+nav .liens a{color:#dbe7ef;text-decoration:none;margin-left:20px;font-size:.98rem}nav .liens a:hover{color:#ffd98a}
+.hero{position:relative;min-height:100vh;overflow:hidden;background:var(--marine)}
+.hero img.fond{position:absolute;inset:0;width:100%;height:114%;object-fit:cover;object-position:center 36%}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,48,.90) 0%,rgba(10,30,48,.58) 46%,rgba(10,30,48,.04) 80%)}
+.hero .contenu{position:relative;z-index:3;max-width:680px;padding:19vh 6vw 12vh;color:#f5efe4}
+.surtitre{letter-spacing:.22em;font-size:.76rem;color:#7fd1cf;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:1.08;margin:16px 0;text-shadow:0 3px 26px rgba(0,0,0,.45)}
+h1 .defile{color:#ffd98a}.hero p{color:#dbe7ef;font-size:1.14rem;max-width:540px;line-height:1.55}
+.bouton{display:inline-block;background:var(--ocre);color:#1c2b36;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;margin:8px 8px 0 0;border:1px solid var(--ocre)}
+.bouton.contour{background:transparent;color:#f5efe4;border-color:#7fd1cf}
+.feuille{position:absolute;z-index:2;width:14px;height:8px;border-radius:80% 0 80% 0;opacity:.75;animation:derive linear infinite}
+@keyframes derive{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(48vw,28vh) rotate(340deg)}}
+.frise{height:10px;background:repeating-linear-gradient(45deg,var(--ocre) 0 10px,transparent 10px 20px,var(--vif) 20px 30px,transparent 30px 40px)}
+section{max-width:1100px;margin:0 auto;padding:64px 24px}
+h2{font-size:clamp(1.8rem,3.8vw,2.6rem);margin:0 0 10px}h2 .accent{color:var(--sarcelle)}
+.lead{color:var(--doux);font-size:1.12rem;max-width:760px;line-height:1.55}
+.grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+.carte{background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:26px;line-height:1.55}
+.carte .num{font-size:2.1rem;font-weight:900;color:var(--ocre)}.carte h3{margin:8px 0}
+.bandeau{position:relative;border-radius:24px;overflow:hidden;margin:30px 0}.bandeau img{width:100%;display:block}
+.bandeau .legende{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,rgba(10,30,48,.92));color:#f5efe4;font-size:1.15rem}
+.demo{background:var(--marine);color:#f5efe4;border-radius:28px;padding:34px}
+.demo .lead{color:#c3d2de}.bascule{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.bascule button{border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;border:1px solid #7fd1cf;background:transparent;color:#f5efe4}
+.bascule button.actif{background:var(--ocre);color:#1c2b36;border-color:var(--ocre)}
+.ecran{background:#071626;border:1px solid #1d4b63;border-radius:18px;padding:24px;min-height:230px;line-height:1.6}
+.ecran .ligne{margin:8px 0}.verdict{font-weight:900}.rouge{color:#ff9d8a}.vert{color:#7fd1cf}.dore{color:#ffd98a}
+#arbre{display:grid;gap:1px;margin:26px auto;max-width:940px;background:radial-gradient(ellipse at 50% 30%,#fbf6ea,#f3ede1 72%);border-radius:28px;padding:18px;box-shadow:inset 0 0 0 1px #e3d9c4}
+.tuile{aspect-ratio:1;border-radius:3px;opacity:0;transform:scale(.4);transition:opacity .5s,transform .5s;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.tuile.poses{opacity:1;transform:scale(1)}
+#histoire{background:var(--carte);border:1px solid #e3d9c4;border-left:6px solid var(--ocre);border-radius:14px;padding:18px 22px;min-height:70px;line-height:1.55}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.chiffre{background:var(--marine);color:#f5efe4;border-radius:18px;padding:26px;text-align:center}
+.chiffre .n{font-size:2.5rem;font-weight:900;color:#7fd1cf}.chiffre p{color:#c3d2de}
+.question{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:18px 22px;margin:12px 0}
+.question button{margin:8px 8px 0 0;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid var(--sarcelle);background:#fff;font-weight:700}
+.question button.choisi{background:var(--sarcelle);color:#fff}
+#score{font-size:1.2rem;font-weight:900;color:var(--cuivre)}
+details{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:16px 22px;margin:10px 0;line-height:1.55}
+summary{font-weight:900;cursor:pointer}
+.final{text-align:center;padding:80px 24px;background:var(--marine);color:#f5efe4}.final h2{color:#ffd98a}
+footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer a{color:#7fd1cf}
+@media(max-width:820px){.grille3,.chiffres{grid-template-columns:1fr}nav .liens{display:none}.hero .voile{background:linear-gradient(rgba(10,30,48,.86),rgba(10,30,48,.38))}}
+@media(prefers-reduced-motion:reduce){.feuille{animation:none}html{scroll-behavior:auto}}
 
-<header class="entete">
-  <div class="barre">
-    <a class="logo" href="index.html">Camara <span>Conseil</span></a>
-    <div class="langue"><a href="a-propos.html" class="actif">FR</a> | <a href="en/about.html">EN</a></div>
-  </div>
-  <nav class="principale">
-    <a href="index.html">Accueil</a>
-    <a href="services.html">Services</a>
-    <a href="donnees-ia.html">Vos données et l'IA</a>
-    <a href="methode-demo.html">Méthode et démo</a>
-    <a href="notre-approche.html">Mon approche</a>
-    <a href="a-propos.html" class="actif">À propos</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+.temps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.temps button{text-align:left;background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:24px;cursor:pointer;font-family:Georgia,serif;font-size:1rem;line-height:1.5}
+.temps button.actif{border-color:var(--ocre);box-shadow:0 0 0 2px var(--ocre)}
+.temps .num{font-size:2rem;font-weight:900;color:var(--ocre)}
+.exergue{font-size:clamp(1.4rem,3vw,2rem);line-height:1.4;max-width:860px}
+@media(max-width:820px){.temps{grid-template-columns:1fr}}
+</style></head><body>
+<nav><a class="logo" href="index.html">Camara <span>Conseil</span></a><div class="liens"><a href="index.html#demo">Démos</a><a href="notre-approche.html">Méthode</a><a href="services.html">Services</a><a href="#contact">Contact</a></div></nav>
+<header class="hero">
+<img class="fond" src="arbre-facettes.webp" alt="Arbre de vie en facettes">
+<div class="voile"></div>
+<div class="contenu">
+<div class="surtitre">À propos</div>
+<h1>Je viens à l'IA <span class="defile">depuis la sécurité.</span></h1>
+<p>En informatique depuis 2011, plus de 5 ans en cybersécurité bancaire, plus de 100 000 comptes privilégiés gérés. Je construis mes propres agents, brique par brique, dans mon labo à Dieppe — et je les garde comme je garde vos clés.</p>
+<a class="bouton" href="#parcours">Le parcours ↓</a>
+</div>
 </header>
-
-<main>
-  <h1 class="page">À propos</h1>
-  <p class="lead">La plupart des projets IA s'arrêtent entre la démo et la production. Je suis le pont. Camara Conseil est née d'un constat simple : les entreprises veulent adopter l'IA, mais elles ont raison de demander d'abord ce qu'il adviendra de leurs données. Ma réponse vient d'un métier — la gestion des identités et des accès — où cette question est le quotidien depuis toujours.</p>
-
-  <h2>Le fondateur</h2>
-  <figure>
-    <img src="assets/avatar-fondateur.webp" width="1376" height="1792" alt="Avatar stylisé de Mohamed Salif CAMARA, fondateur de Camara Conseil, souriant dans son laboratoire de sécurité : baies de serveurs et écrans de surveillance derrière lui.">
-    <figcaption><strong>Mohamed Salif CAMARA — fondateur, au labo à Dieppe</strong></figcaption>
-  </figure>
-  <p>Je m'appelle Mohamed Salif Camara. Je suis informaticien, installé à Dieppe (Nouveau-Brunswick) avec ma famille, et consultant en intelligence artificielle. En informatique depuis 2011, plus de 5 ans en cybersécurité bancaire, plus de 100 000 comptes privilégiés gérés — dans des environnements bancaires et sur des infrastructures critiques, au cours de missions menées en tant qu'indépendant pour la Banque de France, BNP Paribas, la SNCF et BP2I.</p>
-  <p>Ma spécialité, c'est une question simple : qui a accès à quoi dans votre entreprise. La gestion des identités et des accès privilégiés (IAM/PAM), la sécurité Unix/Linux et les opérations de sécurité (DevSecOps) : je mets aujourd'hui cette expertise au service des entreprises qui veulent adopter l'IA sans exposer leurs données.</p>
-  <p>Je mets en production et j'exploite : j'ai automatisé les mises à jour de sécurité des systèmes et le déploiement de nos produits chez les clients, et formé les équipes à s'en servir. Jenkins : déploiement continu des applications, revues des tests lors des montées de version — à La Poste Telecom, Limoges, sur du big data (exploitation Hadoop).</p>
-  <p>Passionné par les technologies émergentes — intelligence artificielle, objets connectés et automatisation —, je développe des agents IA conçus, dès le départ, pour protéger les données qui leur sont confiées.</p>
-  <ul class="sobre">
-    <li>Formation : diplômé en 2012 de <strong>SUPINFO</strong> (Master en informatique), spécialisation en systèmes d'information et réseaux.</li>
-    <li>Automatisation et IAM/PAM : automatisation de systèmes applicatifs ; administration et encadrement d'équipe sur <strong>eTrust</strong> (IAM) et <strong>CyberArk</strong> (Vault, CPM, PSM, PSMP), dans des environnements comptant plus de 100 000 comptes privilégiés.</li>
-    <li><strong>eTrust / SailPoint</strong> : certifications d'accès, connecteurs et rôles, et migration complète des comptes de l'ancien système d'accès vers la plateforme SailPoint.</li>
-    <li>Gouvernance des accès : indicateurs pour les comités de direction, audits internes et automatisation des correctifs de sécurité.</li>
-    <li>Certifications et formations : CyberArk Trustee, ISO/IEC 27001, protection des données (RGPD), Venafi, et une formation certifiante en intelligence artificielle à aivancity Paris.</li>
-  </ul>
-  <p>C'est cette expérience qui façonne mes agents : identité propre, accès minimal par rôle, journalisation, refus hors périmètre et validation humaine — les mêmes réflexes que pour un compte privilégié, appliqués à un agent IA.</p>
-
-  <h2>Où je travaille</h2>
-  <p>Je travaille en français et en anglais, à distance, avec des entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique. Comme je travaille à distance, je peux accompagner une entreprise partout dans le monde. Mes premiers développements ont été menés en exploration avec le milieu scolaire francophone du Sud du Nouveau-Brunswick, sur des documents fictifs et des informations publiques — la prudence d'abord, les résultats ensuite.</p>
-  <p>Au Québec, la Loi 25 encadre la protection des renseignements personnels — le Diagnostic montre ce que vos outils d'IA voient aujourd'hui.</p>
-  <p>En Europe, le RGPD encadre les données personnelles et le règlement européen sur l'IA encadre les systèmes d'IA — le Diagnostic montre ce que vos outils voient aujourd'hui.</p>
-  <p>Je travaille d'abord avec les professions réglementées — comptables, avocats, notaires, cliniques, courtiers — là où les données sont sensibles et chaque décision compte.</p>
-  <p><strong>Ma vision :</strong> des entreprises en Amérique du Nord, en Europe et en Afrique qui gagnent du temps avec l'IA sans perdre leurs données ni leur jugement — des assistants qui travaillent dans vos systèmes, avec des accès limités, et dont chaque action importante reste validée par une personne. La rigueur d'un grand cabinet, avec la proximité d'un seul interlocuteur.</p>
-
-  <div class="principe">
-    <strong>Mon principe fondateur :</strong> l'agent ne remplace jamais l'humain. Il est au service de l'humain : il allège ses tâches en automatisant certaines actions, et laisse toujours l'humain décider.
-  </div>
-
-  <p><a class="bouton" href="contact.html">Faire connaissance</a></p>
-</main>
-
-<footer class="pied">
-  <p class="sig">Adopter. Innover. Sécuriser.</p>
-  <p>Camara Conseil — Conseil en cybersécurité et IA — Basé à Dieppe (Nouveau-Brunswick), j'accompagne les entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique.<br>
-  <a href="contact.html">Me contacter</a> · <a href="https://www.linkedin.com/company/camaraconseil/">LinkedIn</a> · <a href="https://www.facebook.com/camaraconseil">Facebook</a> · <a href="https://www.instagram.com/camaraconseil.ca/">Instagram</a></p>
-</footer>
-
-</body>
-</html>
+<div class="frise"></div>
+<section id="parcours">
+<h2>Les racines, <span class="accent">le tronc, les branches</span></h2>
+<p class="lead">Touchez chaque étape. L'arbre se construit avec vous.</p>
+<div class="temps">
+<button type="button" data-t="0" class="actif"><div class="num">🌱</div><strong>Les racines</strong><br>Informatique depuis 2011, missions en France.</button>
+<button type="button" data-t="1"><div class="num">🌳</div><strong>Le tronc</strong><br>Cybersécurité bancaire, identités et clés.</button>
+<button type="button" data-t="2"><div class="num">🍃</div><strong>Les branches</strong><br>Agents IA construits et gardés au labo.</button>
+</div>
+<div id="histoire"><strong>Les racines.</strong> Informatique depuis 2011, automatisation des mises à jour de sécurité et des déploiements, formation des équipes. Des missions d'indépendant en France, dont la Banque de France, BNP Paribas, la SNCF et BP2I.</div>
+</section>
+<section>
+<h2>Le principe, <span class="accent">toujours</span></h2>
+<p class="exergue">« L'agent ne remplace jamais l'humain. Il allège ses tâches et laisse toujours l'humain décider. »</p>
+<p class="lead">C'est pour ça que mes agents sont bornés, enregistrés, révocables — et que leur journal prouve sans détenir. Depuis Dieppe, à distance : Amérique du Nord (Québec–Montréal), Europe, Afrique.</p>
+<div class="chiffres">
+<div class="chiffre"><div class="n">97/97</div><p>tests réussis au labo, sur de faux documents</p></div>
+<div class="chiffre"><div class="n">62</div><p>scénarios d'attaque, tous bloqués</p></div>
+<div class="chiffre"><div class="n">0</div><p>paiement sans feu vert humain</p></div>
+</div>
+</section>
+<div class="final" id="contact"><h2>Votre tuile a sa place dans l'arbre.</h2><p>Un premier échange de 15 minutes, à distance, sans engagement. Dites-moi votre problème, je vous montre le garde-fou.</p><a class="bouton" href="mailto:contact@camaraconseil.ca">Demander l'échange de 15 minutes</a></div>
+<footer>Camara Conseil — Dieppe, Nouveau-Brunswick · Amérique du Nord (Québec–Montréal), Europe, Afrique<br>
+<a href="mailto:contact@camaraconseil.ca">contact@camaraconseil.ca</a> · <a href="https://www.linkedin.com/company/camaraconseil/">LinkedIn</a> · <a href="https://www.facebook.com/camaraconseil">Facebook</a> · <a href="https://www.instagram.com/camaraconseil.ca/">Instagram</a><br>
+L'agent ne remplace jamais l'humain. Il allège ses tâches et laisse toujours l'humain décider.</footer>
+<script>
+const temps=[
+"<strong>Les racines.</strong> Informatique depuis 2011, automatisation des mises à jour de sécurité et des déploiements, formation des équipes. Des missions d'indépendant en France, dont la Banque de France, BNP Paribas, la SNCF et BP2I.",
+"<strong>Le tronc.</strong> Plus de 5 ans en cybersécurité bancaire : gestion des identités et des accès privilégiés, certificats et clés des machines, plus de 100 000 comptes privilégiés. Décider qui a le droit d'entrer où, et protéger les clés spéciales.",
+"<strong>Les branches.</strong> Aujourd'hui, je construis mes propres agents IA de A à Z, dans mon labo à Dieppe, et je les commercialise gardés : mandat, registre, approbation scellée, refus journalisé, trace sans le contenu."];
+const histoire=document.getElementById('histoire');
+document.querySelectorAll('.temps button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.temps button').forEach(function(x){x.classList.remove('actif');});b.classList.add('actif');histoire.innerHTML=temps[Number(b.dataset.t)];});});
+</script>
+</body></html>

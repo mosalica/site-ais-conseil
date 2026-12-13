@@ -1,93 +1,105 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Services — Camara Conseil | Diagnostic IA, agents sécurisés, accompagnement</title>
-<meta name="description" content="Les trois prestations de Camara Conseil : diagnostic IA et données sensibles, adoption et déploiement d'agents IA sécurisés, innovation de services et accompagnement des entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique.">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services — Camara Conseil</title>
+<meta name="description" content="Diagnostic, déploiement d'un agent sécurisé, accompagnement mensuel. Professions réglementées d'abord, à distance depuis Dieppe.">
+<style>
+:root{--sable:#f3ede1;--marine:#0a1e30;--sarcelle:#14707a;--vif:#2a9d8f;--cuivre:#7d5318;--ocre:#c98a2d;--texte:#1c2b36;--doux:#5a6b76;--carte:#fdfbf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,serif;background:var(--sable);color:var(--texte)}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(rgba(10,30,48,.88),rgba(10,30,48,.55));backdrop-filter:blur(6px)}
+nav .logo{color:#f5efe4;font-weight:900;font-size:1.25rem;text-decoration:none}nav .logo span{color:#ffd98a}
+nav .liens a{color:#dbe7ef;text-decoration:none;margin-left:20px;font-size:.98rem}nav .liens a:hover{color:#ffd98a}
+.hero{position:relative;min-height:100vh;overflow:hidden;background:var(--marine)}
+.hero img.fond{position:absolute;inset:0;width:100%;height:114%;object-fit:cover;object-position:center 36%}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,48,.90) 0%,rgba(10,30,48,.58) 46%,rgba(10,30,48,.04) 80%)}
+.hero .contenu{position:relative;z-index:3;max-width:680px;padding:19vh 6vw 12vh;color:#f5efe4}
+.surtitre{letter-spacing:.22em;font-size:.76rem;color:#7fd1cf;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:1.08;margin:16px 0;text-shadow:0 3px 26px rgba(0,0,0,.45)}
+h1 .defile{color:#ffd98a}.hero p{color:#dbe7ef;font-size:1.14rem;max-width:540px;line-height:1.55}
+.bouton{display:inline-block;background:var(--ocre);color:#1c2b36;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;margin:8px 8px 0 0;border:1px solid var(--ocre)}
+.bouton.contour{background:transparent;color:#f5efe4;border-color:#7fd1cf}
+.feuille{position:absolute;z-index:2;width:14px;height:8px;border-radius:80% 0 80% 0;opacity:.75;animation:derive linear infinite}
+@keyframes derive{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(48vw,28vh) rotate(340deg)}}
+.frise{height:10px;background:repeating-linear-gradient(45deg,var(--ocre) 0 10px,transparent 10px 20px,var(--vif) 20px 30px,transparent 30px 40px)}
+section{max-width:1100px;margin:0 auto;padding:64px 24px}
+h2{font-size:clamp(1.8rem,3.8vw,2.6rem);margin:0 0 10px}h2 .accent{color:var(--sarcelle)}
+.lead{color:var(--doux);font-size:1.12rem;max-width:760px;line-height:1.55}
+.grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+.carte{background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:26px;line-height:1.55}
+.carte .num{font-size:2.1rem;font-weight:900;color:var(--ocre)}.carte h3{margin:8px 0}
+.bandeau{position:relative;border-radius:24px;overflow:hidden;margin:30px 0}.bandeau img{width:100%;display:block}
+.bandeau .legende{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,rgba(10,30,48,.92));color:#f5efe4;font-size:1.15rem}
+.demo{background:var(--marine);color:#f5efe4;border-radius:28px;padding:34px}
+.demo .lead{color:#c3d2de}.bascule{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.bascule button{border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;border:1px solid #7fd1cf;background:transparent;color:#f5efe4}
+.bascule button.actif{background:var(--ocre);color:#1c2b36;border-color:var(--ocre)}
+.ecran{background:#071626;border:1px solid #1d4b63;border-radius:18px;padding:24px;min-height:230px;line-height:1.6}
+.ecran .ligne{margin:8px 0}.verdict{font-weight:900}.rouge{color:#ff9d8a}.vert{color:#7fd1cf}.dore{color:#ffd98a}
+#arbre{display:grid;gap:1px;margin:26px auto;max-width:940px;background:radial-gradient(ellipse at 50% 30%,#fbf6ea,#f3ede1 72%);border-radius:28px;padding:18px;box-shadow:inset 0 0 0 1px #e3d9c4}
+.tuile{aspect-ratio:1;border-radius:3px;opacity:0;transform:scale(.4);transition:opacity .5s,transform .5s;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.tuile.poses{opacity:1;transform:scale(1)}
+#histoire{background:var(--carte);border:1px solid #e3d9c4;border-left:6px solid var(--ocre);border-radius:14px;padding:18px 22px;min-height:70px;line-height:1.55}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.chiffre{background:var(--marine);color:#f5efe4;border-radius:18px;padding:26px;text-align:center}
+.chiffre .n{font-size:2.5rem;font-weight:900;color:#7fd1cf}.chiffre p{color:#c3d2de}
+.question{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:18px 22px;margin:12px 0}
+.question button{margin:8px 8px 0 0;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid var(--sarcelle);background:#fff;font-weight:700}
+.question button.choisi{background:var(--sarcelle);color:#fff}
+#score{font-size:1.2rem;font-weight:900;color:var(--cuivre)}
+details{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:16px 22px;margin:10px 0;line-height:1.55}
+summary{font-weight:900;cursor:pointer}
+.final{text-align:center;padding:80px 24px;background:var(--marine);color:#f5efe4}.final h2{color:#ffd98a}
+footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer a{color:#7fd1cf}
+@media(max-width:820px){.grille3,.chiffres{grid-template-columns:1fr}nav .liens{display:none}.hero .voile{background:linear-gradient(rgba(10,30,48,.86),rgba(10,30,48,.38))}}
+@media(prefers-reduced-motion:reduce){.feuille{animation:none}html{scroll-behavior:auto}}
 
-<header class="entete">
-  <div class="barre">
-    <a class="logo" href="index.html">Camara <span>Conseil</span></a>
-    <div class="langue"><a href="services.html" class="actif">FR</a> | <a href="en/services.html">EN</a></div>
-  </div>
-  <nav class="principale">
-    <a href="index.html">Accueil</a>
-    <a href="services.html" class="actif">Services</a>
-    <a href="donnees-ia.html">Vos données et l'IA</a>
-    <a href="methode-demo.html">Méthode et démo</a>
-    <a href="notre-approche.html">Mon approche</a>
-    <a href="a-propos.html">À propos</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+.temps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.temps button{text-align:left;background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:24px;cursor:pointer;font-family:Georgia,serif;font-size:1rem;line-height:1.5}
+.temps button.actif{border-color:var(--ocre);box-shadow:0 0 0 2px var(--ocre)}
+.temps .num{font-size:2rem;font-weight:900;color:var(--ocre)}
+.exergue{font-size:clamp(1.4rem,3vw,2rem);line-height:1.4;max-width:860px}
+@media(max-width:820px){.temps{grid-template-columns:1fr}}
+</style></head><body>
+<nav><a class="logo" href="index.html">Camara <span>Conseil</span></a><div class="liens"><a href="index.html#demo">Démos</a><a href="notre-approche.html">Méthode</a><a href="#prestations">Prestations</a><a href="#contact">Contact</a></div></nav>
+<header class="hero">
+<img class="fond" src="arbre-samourai-fort.webp" alt="Arbre de vie, peinture samouraï">
+<div class="voile"></div>
+<div class="contenu">
+<div class="surtitre">Les services</div>
+<h1>Trois prestations, <span class="defile">un chemin.</span></h1>
+<p>La plupart des projets IA s'arrêtent entre la démo et la production. Je suis le pont — avec le registre, le refus journalisé, l'approbation scellée et la trace sans le contenu.</p>
+<a class="bouton" href="#prestations">Voir le chemin ↓</a>
+</div>
 </header>
-
-<main>
-  <h1 class="page">Mes services</h1>
-  <p class="lead">Vous avancez avec moins de risque : je diagnostique d'abord, je déploie ensuite, j'accompagne après — à votre rythme. Chaque étape se décide séparément, et vous voyez les résultats avant de passer à la suivante.</p>
-  <p>Je travaille d'abord avec les professions réglementées — comptables, avocats, notaires, cliniques, courtiers — là où les données sont sensibles et chaque décision compte.</p>
-
-  <h2>Un chemin, pas un menu</h2>
-  <ol class="chemin">
-    <li><strong>Diagnostic IA et données sensibles.</strong> Vous savez ce que votre IA peut voir, et ce qu'elle ne doit jamais voir. Le Diagnostic est crédité sur votre premier déploiement, une fois par client.</li>
-    <li><strong>Déploiement d'un agent sécurisé.</strong> Un assistant numérique qui prépare le travail répétitif, avec des accès limités et votre accord requis pour tout ce qui est sensible.</li>
-    <li><strong>Accompagnement mensuel.</strong> Vos assistants sont vérifiés, leurs accès ajustés, leur journal relu avec vous, chaque mois.</li>
-    <li><strong>Registre et revue des agents.</strong> Votre liste d'assistants reste vérifiée et à jour, mois après mois, dans le cadre de l'accompagnement.</li>
-  </ol>
-  <p class="note">Chaque étape fait l'objet d'un devis sur mesure, sans surprise, avant taxes (TVH 15 % en sus).</p>
-
-  <h2>1. Diagnostic IA et données sensibles — ma prestation signature</h2>
-  <p>Avant de brancher un agent IA sur vos informations, il faut savoir exactement ce que vous lui donnez. En 3 à 5 jours, le Diagnostic établit :</p>
-  <ul class="sobre">
-    <li><strong>L'inventaire des données</strong> mises ou à mettre à la disposition d'un agent IA.</li>
-    <li><strong>Leur classification en quatre niveaux</strong> : publiques, internes, personnelles, sensibles ou réglementées.</li>
-    <li><strong>Les accès par rôles</strong> : quel rôle (public, employé, service précis) peut voir quoi.</li>
-    <li><strong>Le choix du modèle</strong> : hébergé localement ou en ligne, selon la sensibilité de vos données.</li>
-    <li><strong>Les règles de conservation et de journalisation</strong>, et les garde-fous à mettre en place avant tout déploiement.</li>
-  </ul>
-  <p><strong>Ce que vous recevez :</strong> un portrait clair de votre exposition, un plan de garde-fous applicable — que vous poursuiviez avec moi ou non — et la fiche souveraineté d'une page : où vivent vos données, de qui vous dépendez, qui garde les clés. C'est la page que vous gardez sur votre bureau.</p>
-  <p>Tarif sur mesure selon la taille de votre entreprise — crédité sur votre premier déploiement, une fois par client.</p>
-
-  <h2>2. Déploiement d'un agent sécurisé</h2>
-  <p>Je construis des agents sur mesure pour vos tâches répétitives, par exemple :</p>
-  <ul class="sobre">
-    <li>Répondre aux questions générales de vos clients ou de vos employés, à partir de vos seuls documents autorisés, en citant la source.</li>
-    <li>Trier et qualifier les demandes entrantes, et préparer des brouillons (réponses, bons de travail) qu'un humain valide avant envoi.</li>
-    <li>Escalader vers un humain toute demande urgente, toute plainte et tout ce qui touche des données personnelles ou un dossier particulier.</li>
-  </ul>
-  <p>Chaque agent a son identité propre, n'accède qu'aux documents de son rôle et refuse ce qui sort de son périmètre au lieu d'inventer une réponse. Voir <a href="donnees-ia.html">Vos données et l'IA</a> pour mes garde-fous.</p>
-  <p><strong>Ce que vous recevez :</strong> un agent installé chez vous, avec des accès limités, un journal de tout ce qu'il fait, et votre accord requis pour tout ce qui est sensible. Devis sur mesure après le Diagnostic. Le montant du Diagnostic est déduit, une fois par client.</p>
-
-  <h2>3. Accompagnement mensuel et registre des agents</h2>
-  <p>Pour que vos assistants restent sous contrôle, mois après mois :</p>
-  <ul class="sobre">
-    <li><strong>Revue mensuelle de vos assistants</strong> : lesquels sont actifs, ce qu'ils ont le droit de faire, ce qu'ils ont fait.</li>
-    <li><strong>Ajustement des accès</strong> et relecture du journal avec vous.</li>
-    <li><strong>Registre tenu à jour</strong> : votre liste d'assistants, vérifiée régulièrement, ensemble.</li>
-    <li>Ateliers avec vos équipes pour repérer les tâches à automatiser et les services à réinventer.</li>
-    <li>Un <strong>pilote mesuré de 4 à 6 semaines</strong> avant tout élargissement : une tâche, une mesure avant/après, un rapport honnête.</li>
-  </ul>
-  <p>Forfait mensuel sur mesure.</p>
-
-  <p>Besoin d'un avis ponctuel ? <strong>Conseil à l'heure</strong>, sans engagement — <a href="contact.html">demandez un devis</a>.</p>
-
-  <div class="principe">
-    <strong>Mon principe fondateur :</strong> l'agent ne remplace jamais l'humain. Il est au service de l'humain : il allège ses tâches en automatisant certaines actions, et laisse toujours l'humain décider.
-  </div>
-
-  <p><a class="bouton" href="contact.html">Demander un premier échange</a></p>
-
-  <p>Je travaille à distance, en français et en anglais, avec des entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique — et, le travail étant à distance, partout dans le monde. Le Diagnostic (3 à 5 jours), le premier échange de 15 minutes et le pilote mesuré se font à distance, avec vos équipes, où que vous soyez.</p>
-</main>
-
-<footer class="pied">
-  <p class="sig">Adopter. Innover. Sécuriser.</p>
-  <p>Camara Conseil — Conseil en cybersécurité et IA — Basé à Dieppe (Nouveau-Brunswick), j'accompagne les entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique.<br>
-  <a href="contact.html">Me contacter</a> · <a href="https://www.linkedin.com/company/camaraconseil/">LinkedIn</a> · <a href="https://www.facebook.com/camaraconseil">Facebook</a> · <a href="https://www.instagram.com/camaraconseil.ca/">Instagram</a></p>
-</footer>
-
-</body>
-</html>
+<div class="frise"></div>
+<section id="prestations">
+<h2>Le chemin, <span class="accent">étape par étape</span></h2>
+<p class="lead">Touchez chaque prestation. On commence toujours par savoir, avant de brancher.</p>
+<div class="temps">
+<button type="button" data-t="0" class="actif"><div class="num">1</div><strong>Diagnostic IA et données sensibles</strong><br>Savoir ce que votre IA peut voir, et ce qu'elle ne doit jamais voir.</button>
+<button type="button" data-t="1"><div class="num">2</div><strong>Déploiement d'un agent sécurisé</strong><br>Un assistant borné, enregistré, révocable, sous votre feu vert.</button>
+<button type="button" data-t="2"><div class="num">3</div><strong>Accompagnement mensuel</strong><br>Contrôler, ajuster, relire le journal ensemble. Rien ne dérive.</button>
+</div>
+<div id="histoire"><strong>Le Diagnostic, en 3 à 5 jours.</strong> Inventaire des identifiants non humains et des données, classement, garde-fous écrits, fiche souveraineté d'une page qui reste chez vous. Question d'ouverture : combien d'identifiants non humains avez-vous, et où sont-ils ?</div>
+</section>
+<section>
+<h2>Pour qui, <span class="accent">d'abord</span></h2>
+<p class="lead">Professions réglementées d'abord : comptables, avocats, notaires, cliniques, courtiers. Ceux dont la responsabilité ne se délègue pas — et qui doivent pouvoir le démontrer. À distance, depuis Dieppe : Amérique du Nord (Québec–Montréal), Europe, Afrique.</p>
+<div class="chiffres">
+<div class="chiffre"><div class="n">97/97</div><p>tests réussis au labo, sur de faux documents</p></div>
+<div class="chiffre"><div class="n">62</div><p>scénarios d'attaque, tous bloqués</p></div>
+<div class="chiffre"><div class="n">0</div><p>paiement sans feu vert humain</p></div>
+</div>
+</section>
+<div class="final" id="contact"><h2>Votre tuile a sa place dans l'arbre.</h2><p>Un premier échange de 15 minutes, à distance, sans engagement. La sécurité n'a pas de prix, mais elle a un coût — on en parle de vive voix, jamais en vitrine.</p><a class="bouton" href="mailto:contact@camaraconseil.ca">Demander l'échange de 15 minutes</a></div>
+<footer>Camara Conseil — Dieppe, Nouveau-Brunswick · Amérique du Nord (Québec–Montréal), Europe, Afrique<br>
+<a href="mailto:contact@camaraconseil.ca">contact@camaraconseil.ca</a><br>
+L'agent ne remplace jamais l'humain. Il allège ses tâches et laisse toujours l'humain décider.</footer>
+<script>
+const temps=[
+"<strong>Le Diagnostic, en 3 à 5 jours.</strong> Inventaire des identifiants non humains et des données, classement, garde-fous écrits, fiche souveraineté d'une page qui reste chez vous. Question d'ouverture : combien d'identifiants non humains avez-vous, et où sont-ils ?",
+"<strong>Le déploiement.</strong> Un assistant qui prépare le travail répétitif à partir de vos seuls documents autorisés. Accès limités au trousseau de sa tâche, chaque action au registre, approbation scellée pour ce qui compte, refus journalisé quand le gardien dit non.",
+"<strong>L'accompagnement mensuel.</strong> Chaque mois, je contrôle vos assistants, j'ajuste leurs accès et je relis leur journal avec vous : approbations, refus, dérives. Rien ne dérive en silence, et la révocation reste votre décision."];
+const histoire=document.getElementById('histoire');
+document.querySelectorAll('.temps button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.temps button').forEach(function(x){x.classList.remove('actif');});b.classList.add('actif');histoire.innerHTML=temps[Number(b.dataset.t)];});});
+</script>
+</body></html>

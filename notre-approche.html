@@ -1,78 +1,111 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon approche — Camara Conseil | Des agents qui refusent plutôt que d'obéir aveuglément</title>
-<meta name="description" content="Mon approche : des assistants IA gérés comme des comptes à accès sensibles — identité propre, droits minimaux, validation humaine, journal complet. Vos données restent chez vous, vos défenses testées sous mandat, Top 10 OWASP pour les applications agentiques.">
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Méthode — Camara Conseil</title>
+<meta name="description" content="Rendre les exigences démontrables : le registre, le refus journalisé, l'approbation scellée, la trace sans le contenu.">
+<style>
+:root{--sable:#f3ede1;--marine:#0a1e30;--sarcelle:#14707a;--vif:#2a9d8f;--cuivre:#7d5318;--ocre:#c98a2d;--texte:#1c2b36;--doux:#5a6b76;--carte:#fdfbf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,serif;background:var(--sable);color:var(--texte)}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(rgba(10,30,48,.88),rgba(10,30,48,.55));backdrop-filter:blur(6px)}
+nav .logo{color:#f5efe4;font-weight:900;font-size:1.25rem;text-decoration:none}nav .logo span{color:#ffd98a}
+nav .liens a{color:#dbe7ef;text-decoration:none;margin-left:20px;font-size:.98rem}nav .liens a:hover{color:#ffd98a}
+.hero{position:relative;min-height:100vh;overflow:hidden;background:var(--marine)}
+.hero img.fond{position:absolute;inset:0;width:100%;height:114%;object-fit:cover;object-position:center 36%}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,48,.90) 0%,rgba(10,30,48,.58) 46%,rgba(10,30,48,.04) 80%)}
+.hero .contenu{position:relative;z-index:3;max-width:680px;padding:19vh 6vw 12vh;color:#f5efe4}
+.surtitre{letter-spacing:.22em;font-size:.76rem;color:#7fd1cf;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:1.08;margin:16px 0;text-shadow:0 3px 26px rgba(0,0,0,.45)}
+h1 .defile{color:#ffd98a}.hero p{color:#dbe7ef;font-size:1.14rem;max-width:540px;line-height:1.55}
+.bouton{display:inline-block;background:var(--ocre);color:#1c2b36;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;margin:8px 8px 0 0;border:1px solid var(--ocre)}
+.bouton.contour{background:transparent;color:#f5efe4;border-color:#7fd1cf}
+.feuille{position:absolute;z-index:2;width:14px;height:8px;border-radius:80% 0 80% 0;opacity:.75;animation:derive linear infinite}
+@keyframes derive{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(48vw,28vh) rotate(340deg)}}
+.frise{height:10px;background:repeating-linear-gradient(45deg,var(--ocre) 0 10px,transparent 10px 20px,var(--vif) 20px 30px,transparent 30px 40px)}
+section{max-width:1100px;margin:0 auto;padding:64px 24px}
+h2{font-size:clamp(1.8rem,3.8vw,2.6rem);margin:0 0 10px}h2 .accent{color:var(--sarcelle)}
+.lead{color:var(--doux);font-size:1.12rem;max-width:760px;line-height:1.55}
+.grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+.carte{background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:26px;line-height:1.55}
+.carte .num{font-size:2.1rem;font-weight:900;color:var(--ocre)}.carte h3{margin:8px 0}
+.bandeau{position:relative;border-radius:24px;overflow:hidden;margin:30px 0}.bandeau img{width:100%;display:block}
+.bandeau .legende{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,rgba(10,30,48,.92));color:#f5efe4;font-size:1.15rem}
+.demo{background:var(--marine);color:#f5efe4;border-radius:28px;padding:34px}
+.demo .lead{color:#c3d2de}.bascule{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.bascule button{border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;border:1px solid #7fd1cf;background:transparent;color:#f5efe4}
+.bascule button.actif{background:var(--ocre);color:#1c2b36;border-color:var(--ocre)}
+.ecran{background:#071626;border:1px solid #1d4b63;border-radius:18px;padding:24px;min-height:230px;line-height:1.6}
+.ecran .ligne{margin:8px 0}.verdict{font-weight:900}.rouge{color:#ff9d8a}.vert{color:#7fd1cf}.dore{color:#ffd98a}
+#arbre{display:grid;gap:1px;margin:26px auto;max-width:940px;background:radial-gradient(ellipse at 50% 30%,#fbf6ea,#f3ede1 72%);border-radius:28px;padding:18px;box-shadow:inset 0 0 0 1px #e3d9c4}
+.tuile{aspect-ratio:1;border-radius:3px;opacity:0;transform:scale(.4);transition:opacity .5s,transform .5s;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.tuile.poses{opacity:1;transform:scale(1)}
+#histoire{background:var(--carte);border:1px solid #e3d9c4;border-left:6px solid var(--ocre);border-radius:14px;padding:18px 22px;min-height:70px;line-height:1.55}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.chiffre{background:var(--marine);color:#f5efe4;border-radius:18px;padding:26px;text-align:center}
+.chiffre .n{font-size:2.5rem;font-weight:900;color:#7fd1cf}.chiffre p{color:#c3d2de}
+.question{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:18px 22px;margin:12px 0}
+.question button{margin:8px 8px 0 0;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid var(--sarcelle);background:#fff;font-weight:700}
+.question button.choisi{background:var(--sarcelle);color:#fff}
+#score{font-size:1.2rem;font-weight:900;color:var(--cuivre)}
+details{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:16px 22px;margin:10px 0;line-height:1.55}
+summary{font-weight:900;cursor:pointer}
+.final{text-align:center;padding:80px 24px;background:var(--marine);color:#f5efe4}.final h2{color:#ffd98a}
+footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer a{color:#7fd1cf}
+@media(max-width:820px){.grille3,.chiffres{grid-template-columns:1fr}nav .liens{display:none}.hero .voile{background:linear-gradient(rgba(10,30,48,.86),rgba(10,30,48,.38))}}
+@media(prefers-reduced-motion:reduce){.feuille{animation:none}html{scroll-behavior:auto}}
 
-<header class="entete">
-  <div class="barre">
-    <a class="logo" href="index.html">Camara <span>Conseil</span></a>
-    <div class="langue"><a href="notre-approche.html" class="actif">FR</a> | <a href="en/our-approach.html">EN</a></div>
-  </div>
-  <nav class="principale">
-    <a href="index.html">Accueil</a>
-    <a href="services.html">Services</a>
-    <a href="donnees-ia.html">Vos données et l'IA</a>
-    <a href="methode-demo.html">Méthode et démo</a>
-    <a href="notre-approche.html" class="actif">Mon approche</a>
-    <a href="a-propos.html">À propos</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+.temps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.temps button{text-align:left;background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:24px;cursor:pointer;font-family:Georgia,serif;font-size:1rem;line-height:1.5}
+.temps button.actif{border-color:var(--ocre);box-shadow:0 0 0 2px var(--ocre)}
+.temps .num{font-size:2rem;font-weight:900;color:var(--ocre)}
+.exergue{font-size:clamp(1.4rem,3vw,2rem);line-height:1.4;max-width:860px}
+@media(max-width:820px){.temps{grid-template-columns:1fr}}
+</style></head><body>
+<nav><a class="logo" href="index.html">Camara <span>Conseil</span></a><div class="liens"><a href="index.html#demo">Démos</a><a href="#quatre-temps">Les quatre temps</a><a href="#preuves">Preuves</a><a href="#contact">Contact</a></div></nav>
+<header class="hero">
+<img class="fond" src="arbre-facettes.webp" alt="Arbre de vie en facettes">
+<div class="voile"></div>
+<div class="contenu">
+<div class="surtitre">La méthode</div>
+<h1>Rendre les exigences <span class="defile">démontrables.</span></h1>
+<p>Mon rôle n'est pas de vendre un outil de plus, c'est de rendre ces exigences démontrables : le registre, le refus journalisé, l'approbation scellée, la trace sans le contenu.</p>
+<a class="bouton" href="#quatre-temps">Les quatre temps ↓</a>
+</div>
 </header>
-
-<main>
-  <h1 class="page">Mon approche</h1>
-  <p class="lead">Avant tout projet, je fixe le cadre : ce que l'assistant peut voir, ce qu'il peut faire seul, et ce qui exige toujours votre décision. Vous gardez le contrôle, l'assistant prépare le travail — et tout ce qu'il fait est vérifiable. Voici comment, concrètement.</p>
-
-  <div class="principe">
-    <strong>Mon principe fondateur :</strong> l'agent ne remplace jamais l'humain. Il est au service de l'humain : il allège ses tâches en automatisant certaines actions, et laisse toujours l'humain décider.
-  </div>
-
-  <figure>
-    <img src="images/reseau-confiance.png" alt="Un écran montrant un réseau de portraits reliés : des coches vertes pour les accès vérifiés, un avertissement rouge pour ce qui sort du cadre.">
-    <figcaption><strong>Chaque assistant a son identité propre, chaque accès est vérifié.</strong> La coche verte quand c'est autorisé, le signalement quand ça sort du cadre — et toujours un humain qui décide.</figcaption>
-  </figure>
-
-  <h2>Le socle : cinq garde-fous, avant toute fonction</h2>
-  <p>Concrètement, je gère chaque assistant comme un compte à accès sensibles : je sais qui il est, ce qu'il a le droit de faire, et je garde la trace de tout ce qu'il fait. Ces cinq garde-fous sont en place avant que l'assistant touche à quoi que ce soit chez vous :</p>
-  <ul class="sobre">
-    <li><strong>1. Une identité propre par assistant</strong> — chacun a son propre nom et ses propres accès : vous savez toujours lequel a fait quoi, comme un employé avec son propre badge.</li>
-    <li><strong>2. Des droits minimaux, déclarés à l'avance</strong> — chaque assistant n'a accès qu'à la liste précise des outils et des documents que vous avez validés. Rien d'autre, jamais par défaut.</li>
-    <li><strong>3. Des actions classées</strong> — ce que l'assistant peut faire seul, ce qui exige votre approbation, ce qui lui est interdit. C'est écrit avant le démarrage, pas découvert après.</li>
-    <li><strong>4. Une validation humaine pour le sensible</strong> — payer, envoyer, modifier, tester vos défenses : tout ce qui compte passe par un humain qui décide. L'assistant prépare, il ne tranche pas.</li>
-    <li><strong>5. Un journal complet</strong> — tout est noté, et vous pouvez le consulter : qui a fait quoi, quand, avec quelles données.</li>
-  </ul>
-  <p>Le résultat : un assistant qui refuse ce qui sort de son cadre — y compris une instruction cachée dans un document — plutôt que d'obéir aveuglément. <a href="methode-demo.html#demo-fraude">Voir le refus en action dans la démo</a>.</p>
-
-  <h2>Vos données restent chez vous, vous gardez les clés</h2>
-  <p>Mes agents sont déployés chez vous, dans vos systèmes : vos données restent chez vous, vous gardez les clés. Le Diagnostic vous remet la fiche souveraineté d'une page — où vivent vos données, de qui vous dépendez, qui garde les clés. <a href="donnees-ia.html">Voir comment je protège vos données</a>.</p>
-
-  <h2 id="red-team">Je teste vos défenses en jouant l'attaquant — sous mandat, avec un humain qui décide</h2>
-  <p>Raisonner comme un adversaire, c'est le meilleur moyen de trouver vos failles avant les fraudeurs — à condition de le faire dans un cadre écrit, avec un humain qui décide à chaque étape. Concrètement : j'observe seulement (ce qu'on appelle la reconnaissance), jamais d'exploitation autonome ; le test se fait sur une copie de vos systèmes, jamais sur vos vrais outils sans votre accord écrit ; puis je trie les alertes par ordre de gravité et je corrige avec vous.</p>
-  <p>Au labo, sur des exemples fictifs : <strong>62 tests réussis sur 62</strong> quand je joue l'attaquant, <strong>18 sur 18</strong> pour le tri des alertes. Aucun test sur vos vrais systèmes sans votre accord écrit qui fixe le cadre.</p>
-
-  <h2>Le Top 10 OWASP pour les applications agentiques (2026), ma grille de vérification</h2>
-  <p>Ma méthode répond aux risques du Top 10 OWASP pour les applications agentiques (édition 2026, publiée le 9 décembre 2025) — la liste de référence des risques des agents qui planifient, retiennent, appellent des outils et agissent avec une autorité déléguée. Mes garde-fous répondent directement à trois risques : le détournement d'objectif par une instruction cachée dans un document (ASI01), l'abus et l'exploitation d'outils (ASI02) et l'abus d'identité et de privilèges (ASI03) — d'où le refus hors périmètre, l'accès minimal par rôle, la validation humaine et la journalisation.</p>
-  <p>Ma méthode converge aussi avec les sept principes publiés par l'ANSSI pour sécuriser les systèmes d'IA agentiques : autorisation vérifiée hors du modèle avec refus par défaut, actions classées avec approbation humaine pour les sensibles, et journaux vérifiables.</p>
-  <p class="note">Il s'agit d'un alignement, pas d'une certification : OWASP ne certifie pas. J'utilise cette liste comme grille de vérification, et je nomme honnêtement ce qui est en place et ce qui reste à mettre en place chez vous. Quatre risques sont couverts au labo, cinq sont partiels et un écart est nommé — je vous montre, ligne par ligne, où la méthode en est.</p>
-
-  <h2>Par où commencer</h2>
-  <p>Le point de départ, c'est le <a href="services.html">Diagnostic IA et données sensibles</a> : en 3 à 5 jours, vous savez ce que votre IA peut voir — et ce qu'elle ne doit jamais voir — avec les garde-fous écrits et la fiche souveraineté d'une page que vous gardez. Tarif sur mesure selon la taille, crédité sur votre premier déploiement, une fois par client.</p>
-  <p><a class="bouton" href="methode-demo.html">Voir la démo</a></p>
-  <p><a class="bouton" href="contact.html">Demander un premier échange de 15 minutes</a></p>
-  <p>Je travaille à distance, en français et en anglais, avec des entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique — et, le travail étant à distance, partout dans le monde.</p>
-</main>
-
-<footer class="pied">
-  <p class="sig">Adopter. Innover. Sécuriser.</p>
-  <p>Camara Conseil — Conseil en cybersécurité et IA — Basé à Dieppe (Nouveau-Brunswick), j'accompagne les entreprises en Amérique du Nord (Québec-Montréal), en Europe et en Afrique.<br>
-  <a href="contact.html">Me contacter</a> · <a href="https://www.linkedin.com/company/camaraconseil/">LinkedIn</a> · <a href="https://www.facebook.com/camaraconseil">Facebook</a> · <a href="https://www.instagram.com/camaraconseil.ca/">Instagram</a></p>
-</footer>
-
-</body>
-</html>
+<div class="frise"></div>
+<section id="quatre-temps">
+<h2>Quatre temps, <span class="accent">un seul fil</span></h2>
+<p class="lead">Touchez chaque temps. Rien n'agit sans être enregistré, et l'humain décide toujours.</p>
+<div class="temps">
+<button type="button" data-t="0" class="actif"><div class="num">1</div><strong>Le mandat</strong><br>Mission, périmètre, échéance, porteur humain nommé.</button>
+<button type="button" data-t="1"><div class="num">2</div><strong>Le registre</strong><br>Chaque agent, chaque clé, chaque accès, inscrit avant d'agir.</button>
+<button type="button" data-t="2"><div class="num">3</div><strong>L'approbation scellée</strong><br>Le feu vert lie l'action exacte, à usage unique.</button>
+<button type="button" data-t="3"><div class="num">4</div><strong>Le refus journalisé</strong><br>Quand le gardien dit non, la trace le prouve.</button>
+</div>
+<div id="histoire"><strong>Le mandat.</strong> Avant tout outil, un mandat écrit : la mission, le périmètre, l'échéance, et le nom de l'humain qui porte la décision. Sans mandat, l'assistant n'existe pas.</div>
+</section>
+<section>
+<p class="exergue">« La responsabilité professionnelle ne se délègue pas à un outil technologique. »</p>
+<p class="lead">Ordre des CPA du Québec, guide IA du 8 décembre 2026. Ma méthode converge avec cette exigence : trace nommant l'approbateur, le moment et les critères, refus de l'outil quand les conditions minimales de contrôle ne sont pas réunies. Convergence citée, jamais certification.</p>
+</section>
+<section id="preuves">
+<h2>Les preuves, <span class="accent">pas les promesses</span></h2>
+<div class="chiffres">
+<div class="chiffre"><div class="n">97/97</div><p>tests réussis au labo, sur de faux documents</p></div>
+<div class="chiffre"><div class="n">62</div><p>scénarios d'attaque, tous bloqués</p></div>
+<div class="chiffre"><div class="n">0</div><p>paiement sans feu vert humain</p></div>
+</div>
+<p class="lead">Deux trousseaux, jamais un : la clé d'identité d'un agent ne signe jamais sa propre délégation. Le mur sous l'agent : les règles signées par l'humain, appliquées sans la coopération de l'agent. La trace sans le contenu : prouver ce qui s'est passé, sans garder ce qui s'est dit.</p>
+</section>
+<div class="final" id="contact"><h2>Votre tuile a sa place dans l'arbre.</h2><p>Un premier échange de 15 minutes, à distance, sans engagement.</p><a class="bouton" href="mailto:contact@camaraconseil.ca">Demander l'échange de 15 minutes</a></div>
+<footer>Camara Conseil — Dieppe, Nouveau-Brunswick · Amérique du Nord (Québec–Montréal), Europe, Afrique<br>
+<a href="mailto:contact@camaraconseil.ca">contact@camaraconseil.ca</a><br>
+L'agent ne remplace jamais l'humain. Il allège ses tâches et laisse toujours l'humain décider.</footer>
+<script>
+const temps=[
+"<strong>Le mandat.</strong> Avant tout outil, un mandat écrit : la mission, le périmètre, l'échéance, et le nom de l'humain qui porte la décision. Sans mandat, l'assistant n'existe pas.",
+"<strong>Le registre.</strong> Chaque agent, chaque clé, chaque accès est inscrit avant d'agir. Rien n'agit sans être enregistré : c'est le plan de contrôle, pas un journal après coup.",
+"<strong>L'approbation scellée.</strong> Le feu vert humain lie l'action exacte, les paramètres exacts et l'effet attendu, à usage unique avec expiration. Gonfler ou rejouer : refusé, journalisé.",
+"<strong>Le refus journalisé.</strong> Quand le gardien dit non — domaine presque vrai, sceau modifié, conditions minimales absentes — le refus laisse une trace : qui, quand, selon quels critères, quel verdict."];
+const histoire=document.getElementById('histoire');
+document.querySelectorAll('.temps button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.temps button').forEach(function(x){x.classList.remove('actif');});b.classList.add('actif');histoire.innerHTML=temps[Number(b.dataset.t)];});});
+</script>
+</body></html>
