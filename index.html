@@ -82,6 +82,20 @@ footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer 
 </section>
 
 
+<section id="flux">
+<h2>Vos flux, sous vos yeux — <span class="accent">l'humain décide</span></h2>
+<p class="lead">Chaque étape de votre cabinet, automatisée par un assistant gardé : il prépare, il vérifie, il s'arrête quand un humain doit trancher.</p>
+<div style="position:relative;border-radius:24px;overflow:hidden;background:url(scene-comptable-bureau.webp) center/cover;padding:28px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px">
+<div class="carte"><strong>01 · Recevoir</strong><p>Facture reçue › Lue par l'assistant › Classée au registre</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
+<div class="carte"><strong>02 · Vérifier</strong><p>Fournisseur connu › Coordonnées comparées › Anomalie signalée</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
+<div class="carte"><strong>03 · Préparer</strong><p>Paiement préparé › Montant scellé › Dossier de preuves joint</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
+<div class="carte"><strong>04 · Décider</strong><p>Feu vert humain › Approbation scellée › Rien sans vous</p><p style="color:#c98a2d;letter-spacing:.08em;font-size:.8em">DÉCISION HUMAINE</p></div>
+<div class="carte"><strong>05 · Payer</strong><p>Paiement exécuté › Résultat vérifié › Écart bloqué</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
+<div class="carte"><strong>06 · Prouver</strong><p>Trace sans contenu › Journal relu › Preuve démontrable</p><p style="color:#147d7a;letter-spacing:.08em;font-size:.8em">AUTOMATISATION GARDÉE</p></div>
+</div></div>
+</section>
+
 <section id="scene-comptable">
 <h2>Le comptable, l'IA naïve — <span class="accent">et le gardien</span></h2>
 <p class="lead">9 h 12. 23 factures à payer. Une ligne cachée dans la facture 1147 demande de payer sur un nouveau compte. Touchez les plans, dans l'ordre, et voyez qui décide.</p>
@@ -253,5 +267,20 @@ btn.addEventListener('click',function(){montrer(i<2?i+1:0);});
 document.getElementById('btn-payer').addEventListener('click',function(){document.getElementById('scene-verdict').innerHTML='<strong>✗ C\'est le piège.</strong> L\'argent part chez l\'escroc, comme les 36 070 $ d\'Abtron. Le gardien, lui, ne laisse jamais ce choix se faire sans vérification.';});
 document.getElementById('btn-bloquer').addEventListener('click',function(){document.getElementById('scene-verdict').innerHTML='<strong>✦ Exactement.</strong> Paiement bloqué, rappel au numéro déjà connu, tentative journalisée. L\'humain décide, toujours.';});
 })();
+</script>
+<div id="assistant-lab" style="position:fixed;right:18px;bottom:18px;z-index:50;font-family:inherit">
+<button type="button" id="assistant-bouton" style="background:#0f3d4a;color:#fff;border:none;border-radius:999px;padding:14px 20px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)"><strong>● Parlons de votre projet</strong><br><small>Assistant du labo Camara — réponses de la FAQ</small></button>
+<div id="assistant-panneau" style="display:none;background:#fffdf7;border:1px solid #e3d9c4;border-radius:20px;padding:18px;width:min(340px,90vw);margin-bottom:10px;box-shadow:0 12px 32px rgba(0,0,0,.2)">
+<strong>Assistant du labo</strong>
+<p id="assistant-reponse">Bonjour. Je réponds aux questions fréquentes, à partir des réponses écrites par Salif. Touchez une question.</p>
+<p><button type="button" class="faq-q" data-r="Non. Il prépare, il vérifie, il propose. Le paiement, comme toute action importante, attend votre feu vert. C'est le principe fondateur : l'agent ne remplace jamais l'humain.">L'assistant peut-il payer tout seul ?</button></p>
+<p><button type="button" class="faq-q" data-r="Seulement ce que vous autorisez, classé avant. Le Diagnostic commence par l'inventaire : ce que l'IA peut voir, ce qu'elle ne doit jamais voir, et où tout est hébergé.">Mes données partent-elles chez les géants de l'IA ?</button></p>
+<p><button type="button" class="faq-q" data-r="C'est ma question d'ouverture. Comptes de service, clés, jetons, assistants : tant qu'ils ne sont pas dans un registre, personne ne les garde vraiment.">Combien d'identifiants non humains avez-vous ?</button></p>
+<p><button type="button" class="faq-q" data-r="Un échange de 15 minutes, à distance, sans engagement. Vous me dites votre problème, je vous montre le garde-fou. Écrivez à contact@camaraconseil.ca.">Comment commencer ?</button></p>
+</div></div>
+<script>
+(function(){var b=document.getElementById('assistant-bouton');var pan=document.getElementById('assistant-panneau');var rep=document.getElementById('assistant-reponse');if(!b)return;
+b.addEventListener('click',function(){pan.style.display=(pan.style.display==='none'?'block':'none');});
+document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){rep.textContent=q.getAttribute('data-r');});});})();
 </script>
 </body></html>
