@@ -51,6 +51,11 @@ summary{font-weight:900;cursor:pointer}
 footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer a{color:#7fd1cf}
 @media(max-width:820px){.grille3,.chiffres{grid-template-columns:1fr}nav .liens{display:none}.hero .voile{background:linear-gradient(rgba(10,30,48,.86),rgba(10,30,48,.38))}}
 @media(prefers-reduced-motion:reduce){.feuille{animation:none}html{scroll-behavior:auto}}
+
+.presentation{display:grid;grid-template-columns:168px 1fr;gap:30px;align-items:center;background:var(--carte);border:1px solid #e3d9c4;border-radius:28px;padding:34px}
+.presentation img{width:168px;height:168px;object-fit:cover;border-radius:50%;border:3px solid var(--ocre)}
+.presentation p{line-height:1.65;font-size:1.12rem}
+@media(max-width:820px){.presentation{grid-template-columns:1fr;text-align:center}.presentation img{margin:0 auto}}
 </style></head><body>
 <nav><a class="logo" href="#">Camara <span>Conseil</span></a><div class="liens"><a href="#voyage">Le voyage</a><a href="#demo">Démo</a><a href="#arbre-section">L'arbre</a><a href="#offres">Offres</a><a href="#auto-test">Auto-test</a><a href="#contact">Contact</a></div></nav>
 <header class="hero">
@@ -101,6 +106,18 @@ footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer 
 <p class="lead">Le journal prouve ce qui s'est passé, sans garder ce qui s'est dit. Touchez une action, regardez la trace s'écrire.</p>
 <div class="bascule"><button id="btn-trace-approuve" type="button">Un paiement approuvé</button><button id="btn-trace-refus" type="button">Un refus du gardien</button><button id="btn-trace-contenu" type="button">Interrupteur contenu : éteint</button></div>
 <div class="ecran" id="ecran-trace"></div>
+</div>
+</section>
+
+
+<section id="presentation">
+<div class="presentation">
+<img src="salif-camara-accueil.jpg" alt="Mohamed Salif Camara, fondateur de Camara Conseil">
+<div>
+<h2>Je suis <span class="accent">Mohamed Salif Camara</span></h2>
+<p>En informatique depuis 2011, plus de 5 ans en cybersécurité bancaire, plus de 100 000 comptes privilégiés gérés. Je construis mes propres agents dans mon labo à Dieppe, et je les garde comme je garde vos clés.</p>
+<p><strong>Je ne viens pas à la sécurité depuis l'IA : je viens à l'IA depuis la sécurité.</strong></p>
+</div>
 </div>
 </section>
 
