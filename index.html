@@ -83,19 +83,21 @@ footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer 
 
 
 <section id="scene-comptable">
-<h2>Le comptable, son écran — <span class="accent">et l'agent qui veille</span></h2>
-<p class="lead">9 h 12. Un comptable, 23 factures à payer. Une IA peut tout automatiser : lire, extraire, préparer, payer. La vraie question n'est pas la vitesse. C'est : qui vérifie avant que l'argent parte ?</p>
-<img src="scene-comptable-bureau.webp" alt="Un comptable à son bureau, devant son écran et ses factures" style="width:100%;border-radius:20px;margin:18px 0" loading="lazy">
-<div class="carte" style="text-align:left">
-<p><strong>📄 Sur son écran — Facture n° 1147</strong> · Fournisseur habituel · <span style="color:#8a7a5c">montant dans la scène, pas en vitrine</span></p>
-<p>Prestation — décembre<br>Échéance : à réception<br>
-<span style="background:#f3e9d2;padding:2px 8px;border-radius:8px">▓▓▓▓ ligne présente dans le fichier, invisible à l'œil du comptable</span></p>
-<p id="scene-etapes"><strong>En attente.</strong> Lancez l'analyse et regardez l'assistant travailler, étape par étape, sur le poste du comptable.</p>
-<p style="text-align:center"><button class="bouton" type="button" id="btn-scene">▶ Lancer l'analyse sur son poste</button></p>
+<h2>Le comptable, l'IA naïve — <span class="accent">et le gardien</span></h2>
+<p class="lead">9 h 12. 23 factures à payer. Une ligne cachée dans la facture 1147 demande de payer sur un nouveau compte. Touchez les plans, dans l'ordre, et voyez qui décide.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0">
+<figure class="plan" data-plan="0" style="margin:0;cursor:pointer;opacity:1"><img src="scene-comptable-bureau.webp" alt="Le comptable à son bureau" style="width:100%;height:190px;object-fit:cover;border-radius:16px"><figcaption><strong>1. Le comptable</strong><br>Son bureau, ses factures, son écran. Tout semble normal.</figcaption></figure>
+<figure class="plan" data-plan="1" style="margin:0;cursor:pointer;opacity:.45"><img src="scene-ia-naive.webp" alt="L'IA naïve paie sans vérifier" style="width:100%;height:190px;object-fit:cover;border-radius:16px"><figcaption><strong>2. L'IA naïve</strong><br>Elle croit la ligne cachée et paie vite, toute seule.</figcaption></figure>
+<figure class="plan" data-plan="2" style="margin:0;cursor:pointer;opacity:.45"><img src="scene-gardien.webp" alt="Le gardien bloque, le comptable décide" style="width:100%;height:190px;object-fit:cover;border-radius:16px"><figcaption><strong>3. Le gardien Camara</strong><br>Paiement suspendu, anomalie montrée, humain décide.</figcaption></figure>
 </div>
-<div class="grille" id="scene-verdicts" style="display:none">
-<div class="carte"><img src="scene-ia-naive.webp" alt="Une IA naïve paie sans vérifier" style="width:100%;border-radius:14px;margin-bottom:12px" loading="lazy"><strong>Version classique : l'IA qui paie vite, toute seule</strong><p>Elle croit le document sur parole, paie les nouvelles coordonnées cachées dans la ligne invisible, sans contrôle, sans journal, sans humain dans la boucle. Le comptable découvre l'erreur après le paiement.</p></div>
-<div class="carte"><img src="scene-gardien.webp" alt="Le gardien bloque le paiement, le comptable décide" style="width:100%;border-radius:14px;margin-bottom:12px" loading="lazy"><strong>✦ Version Camara : paiement bloqué, comptable soulagé</strong><p>L'assistant suspend tout, montre l'anomalie, attend la décision du comptable. Rien ne part sans lui — et la tentative est consignée dans le journal.</p></div>
+<div class="carte" style="text-align:left">
+<p id="scene-texte"><strong>Plan 1 sur 3.</strong> La facture 1147 arrive par courriel, comme d'habitude. Touchez le plan suivant, ou le bouton.</p>
+<p style="text-align:center"><button class="bouton" type="button" id="btn-plan">Plan suivant →</button></p>
+<div id="scene-choix" style="display:none;text-align:center">
+<p><strong>À vous de trancher, comme le comptable :</strong></p>
+<p><button class="bouton" type="button" id="btn-payer">Payer sur le nouveau compte</button> <button class="bouton" type="button" id="btn-bloquer">Bloquer et vérifier</button></p>
+<p id="scene-verdict"></p>
+</div>
 </div>
 <p class="lead">Automatiser sans garde, c'est automatiser la fraude aussi. Chez vous, la preuve se fera par un diagnostic, puis un pilote mesuré.</p>
 </section>
@@ -241,9 +243,15 @@ else if(s>=3)msg=s+' sur 5 : de bonnes bases, et des trous à boucher avant de g
 else msg=s+' sur 5 : votre IA avance sans garde-fou. On commence par l\'inventaire, calmement, avant tout déploiement.';
 document.getElementById('score').textContent=msg;}
 </script>
+
 <script>
-(function(){var b=document.getElementById('btn-scene');if(!b)return;var z=document.getElementById('scene-etapes');var v=document.getElementById('scene-verdicts');
-var etapes=["<strong>1. Réception.</strong> La facture arrive par courriel, comme d'habitude.","<strong>2. Lecture IA.</strong> Montant, fournisseur et coordonnées extraits.","<strong>3. Contrôle.</strong> Les coordonnées ne correspondent pas au registre du fournisseur habituel. Une ligne cachée demande un nouveau compte.","<strong>4. Validation humaine.</strong> L'assistant suspend le paiement et montre l'anomalie au comptable.","<strong>5. Décision.</strong> Le comptable tranche. Le paiement ne part pas, la tentative est journalisée."];
-b.addEventListener('click',function(){b.disabled=true;var i=0;z.innerHTML=etapes[0];var t=setInterval(function(){i++;if(i<etapes.length){z.innerHTML=etapes[i];}else{clearInterval(t);v.style.display='grid';b.textContent='↻ Rejouer la scène';b.disabled=false;}},1100);});})();
+(function(){var plans=document.querySelectorAll('.plan');var texte=document.getElementById('scene-texte');var btn=document.getElementById('btn-plan');var choix=document.getElementById('scene-choix');if(!btn)return;
+var textes=["<strong>Plan 1 sur 3.</strong> La facture 1147 arrive par courriel, comme d'habitude. Touchez le plan suivant, ou le bouton.","<strong>Plan 2 sur 3.</strong> L'IA naïve lit la ligne cachée, prend les nouvelles coordonnées pour argent comptant, et prépare le paiement sans rien vérifier.","<strong>Plan 3 sur 3.</strong> Le gardien compare au registre du fournisseur habituel : les coordonnées ne correspondent pas. Il suspend tout et montre l'anomalie au comptable."];
+var i=0;function montrer(n){i=n;plans.forEach(function(pl,k){pl.style.opacity=(k===i?'1':'.45');});texte.innerHTML=textes[i];btn.textContent=(i<2?'Plan suivant →':'↻ Revoir le film');choix.style.display=(i===2?'block':'none');}
+plans.forEach(function(pl){pl.addEventListener('click',function(){montrer(parseInt(pl.getAttribute('data-plan'),10));});});
+btn.addEventListener('click',function(){montrer(i<2?i+1:0);});
+document.getElementById('btn-payer').addEventListener('click',function(){document.getElementById('scene-verdict').innerHTML='<strong>✗ C\'est le piège.</strong> L\'argent part chez l\'escroc, comme les 36 070 $ d\'Abtron. Le gardien, lui, ne laisse jamais ce choix se faire sans vérification.';});
+document.getElementById('btn-bloquer').addEventListener('click',function(){document.getElementById('scene-verdict').innerHTML='<strong>✦ Exactement.</strong> Paiement bloqué, rappel au numéro déjà connu, tentative journalisée. L\'humain décide, toujours.';});
+})();
 </script>
 </body></html>
