@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide gratuit — 10 questions avant de brancher l'IA sur vos données | Camara Conseil</title>
+<meta name="description" content="Les 10 questions que je pose avant de brancher une IA sur vos données. Guide gratuit, sans jargon.">
+<style>
+:root{--sable:#f3ede1;--marine:#0a1e30;--sarcelle:#14707a;--vif:#2a9d8f;--cuivre:#7d5318;--ocre:#c98a2d;--texte:#1c2b36;--doux:#5a6b76;--carte:#fdfbf7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,serif;background:var(--sable);color:var(--texte)}
+nav{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(rgba(10,30,48,.88),rgba(10,30,48,.55));backdrop-filter:blur(6px)}
+nav .logo{color:#f5efe4;font-weight:900;font-size:1.25rem;text-decoration:none}nav .logo span{color:#ffd98a}
+nav .liens a{color:#dbe7ef;text-decoration:none;margin-left:20px;font-size:.98rem}nav .liens a:hover{color:#ffd98a}
+.hero{position:relative;min-height:100vh;overflow:hidden;background:var(--marine)}
+.hero img.fond{position:absolute;inset:0;width:100%;height:114%;object-fit:cover;object-position:center 36%}
+.hero .voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,48,.90) 0%,rgba(10,30,48,.58) 46%,rgba(10,30,48,.04) 80%)}
+.hero .contenu{position:relative;z-index:3;max-width:680px;padding:19vh 6vw 12vh;color:#f5efe4}
+.surtitre{letter-spacing:.22em;font-size:.76rem;color:#7fd1cf;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,6.4vw,4.8rem);line-height:1.08;margin:16px 0;text-shadow:0 3px 26px rgba(0,0,0,.45)}
+h1 .defile{color:#ffd98a}.hero p{color:#dbe7ef;font-size:1.14rem;max-width:540px;line-height:1.55}
+.bouton{display:inline-block;background:var(--ocre);color:#1c2b36;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;margin:8px 8px 0 0;border:1px solid var(--ocre)}
+.bouton.contour{background:transparent;color:#f5efe4;border-color:#7fd1cf}
+.feuille{position:absolute;z-index:2;width:14px;height:8px;border-radius:80% 0 80% 0;opacity:.75;animation:derive linear infinite}
+@keyframes derive{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(48vw,28vh) rotate(340deg)}}
+.frise{height:10px;background:repeating-linear-gradient(45deg,var(--ocre) 0 10px,transparent 10px 20px,var(--vif) 20px 30px,transparent 30px 40px)}
+section{max-width:1100px;margin:0 auto;padding:64px 24px}
+h2{font-size:clamp(1.8rem,3.8vw,2.6rem);margin:0 0 10px}h2 .accent{color:var(--sarcelle)}
+.lead{color:var(--doux);font-size:1.12rem;max-width:760px;line-height:1.55}
+.grille3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}
+.carte{background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:26px;line-height:1.55}
+.carte .num{font-size:2.1rem;font-weight:900;color:var(--ocre)}.carte h3{margin:8px 0}
+.bandeau{position:relative;border-radius:24px;overflow:hidden;margin:30px 0}.bandeau img{width:100%;display:block}
+.bandeau .legende{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(transparent,rgba(10,30,48,.92));color:#f5efe4;font-size:1.15rem}
+.demo{background:var(--marine);color:#f5efe4;border-radius:28px;padding:34px}
+.demo .lead{color:#c3d2de}.bascule{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.bascule button{border-radius:999px;padding:11px 20px;font-weight:800;cursor:pointer;border:1px solid #7fd1cf;background:transparent;color:#f5efe4}
+.bascule button.actif{background:var(--ocre);color:#1c2b36;border-color:var(--ocre)}
+.ecran{background:#071626;border:1px solid #1d4b63;border-radius:18px;padding:24px;min-height:230px;line-height:1.6}
+.ecran .ligne{margin:8px 0}.verdict{font-weight:900}.rouge{color:#ff9d8a}.vert{color:#7fd1cf}.dore{color:#ffd98a}
+#arbre{display:grid;gap:1px;margin:26px auto;max-width:940px;background:radial-gradient(ellipse at 50% 30%,#fbf6ea,#f3ede1 72%);border-radius:28px;padding:18px;box-shadow:inset 0 0 0 1px #e3d9c4}
+.tuile{aspect-ratio:1;border-radius:3px;opacity:0;transform:scale(.4);transition:opacity .5s,transform .5s;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.tuile.poses{opacity:1;transform:scale(1)}
+#histoire{background:var(--carte);border:1px solid #e3d9c4;border-left:6px solid var(--ocre);border-radius:14px;padding:18px 22px;min-height:70px;line-height:1.55}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.chiffre{background:var(--marine);color:#f5efe4;border-radius:18px;padding:26px;text-align:center}
+.chiffre .n{font-size:2.5rem;font-weight:900;color:#7fd1cf}.chiffre p{color:#c3d2de}
+.question{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:18px 22px;margin:12px 0}
+.question button{margin:8px 8px 0 0;border-radius:999px;padding:8px 18px;cursor:pointer;border:1px solid var(--sarcelle);background:#fff;font-weight:700}
+.question button.choisi{background:var(--sarcelle);color:#fff}
+#score{font-size:1.2rem;font-weight:900;color:var(--cuivre)}
+details{background:var(--carte);border:1px solid #e3d9c4;border-radius:16px;padding:16px 22px;margin:10px 0;line-height:1.55}
+summary{font-weight:900;cursor:pointer}
+.final{text-align:center;padding:80px 24px;background:var(--marine);color:#f5efe4}.final h2{color:#ffd98a}
+footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer a{color:#7fd1cf}
+@media(max-width:820px){.grille3,.chiffres{grid-template-columns:1fr}nav .liens{display:none}.hero .voile{background:linear-gradient(rgba(10,30,48,.86),rgba(10,30,48,.38))}}
+@media(prefers-reduced-motion:reduce){.feuille{animation:none}html{scroll-behavior:auto}}
+
+.temps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}
+.temps button{text-align:left;background:var(--carte);border:1px solid #e3d9c4;border-radius:20px;padding:24px;cursor:pointer;font-family:Georgia,serif;font-size:1rem;line-height:1.5}
+.temps button.actif{border-color:var(--ocre);box-shadow:0 0 0 2px var(--ocre)}
+.temps .num{font-size:2rem;font-weight:900;color:var(--ocre)}
+.exergue{font-size:clamp(1.4rem,3vw,2rem);line-height:1.4;max-width:860px}
+@media(max-width:820px){.temps{grid-template-columns:1fr}}
+
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grille{grid-template-columns:1fr}}
+form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}input[type=email]{padding:14px 18px;border-radius:999px;border:1px solid #cbbfa5;min-width:280px;font-size:1rem}
+</style></head><body>
+<nav><a class="logo" href="index.html">Camara <span>Conseil</span></a><div class="liens"><a href="index.html#demo">Démos</a><a href="notre-approche.html">Méthode</a><a href="services.html">Services</a><a href="a-propos.html#contact">Contact</a></div></nav>
+<header class="hero"><img class="fond" src="arbre-facettes.webp" alt="Arbre de vie en facettes"><div class="voile"></div>
+<div class="contenu"><div class="surtitre">Guide gratuit</div><h1>10 questions avant de brancher l'IA <span class="defile">sur vos données.</span></h1>
+<p>La plupart des projets IA s'arrêtent entre la démo et la production. Je suis le pont. Si vous répondez « je ne sais pas » à plus de deux de ces questions, c'est là qu'il faut commencer — pas par l'outil.</p></div></header>
+<div class="frise"></div>
+<section><div class="grille"><div class="carte"><strong>1. Quelles données, exactement, l'IA va-t-elle toucher ?</strong><p>Pas « nos données », mais la liste : dossiers clients, factures, courriels, contrats. Si on ne peut pas nommer les données, on ne peut pas les protéger.</p></div><div class="carte"><strong>2. Qui peut voir quoi ?</strong><p>Chaque personne ne voit que ce dont elle a besoin — et l'IA non plus ne voit pas tout. Un accès par rôles, écrit noir sur blanc, avant le premier branchement.</p></div><div class="carte"><strong>3. Où vont vos données quand l'IA répond ?</strong><p>Chez vous, ou chez un fournisseur, dans quelle province, dans quel pays ? Au Québec, communiquer des renseignements personnels hors Québec exige une évaluation avant l'envoi.</p></div><div class="carte"><strong>4. Que garde le fournisseur, et combien de temps ?</strong><p>Seule l'entente écrite encadre conservation, utilisation et incidents. Un pouce levé sur une réponse peut prolonger la conservation de toute la conversation, jusqu'à plusieurs années.</p></div><div class="carte"><strong>5. Qui décide quand l'IA agit ?</strong><p>L'IA prépare, l'humain décide. Aucun paiement, aucun envoi sans validation humaine. Si votre outil peut agir seul, ce n'est pas un assistant, c'est un risque.</p></div><div class="carte"><strong>6. Que se passe-t-il quand l'IA se trompe ?</strong><p>Elle se trompera. Le saurez-vous, et pourrez-vous revenir en arrière ? Il faut un journal, et un moyen d'annuler.</p></div><div class="carte"><strong>7. Comment savez-vous que quelque chose a changé ?</strong><p>Chaque action laisse une trace : qui a approuvé, quand, selon quels critères. Sans registre, vous découvrez les problèmes trop tard.</p></div><div class="carte"><strong>8. Vos identifiants sont-ils inventoriés ?</strong><p>Combien d'identifiants non humains avez-vous, et où sont-ils ? C'est la question d'ouverture de mon Diagnostic, et la réponse surprend presque toujours.</p></div><div class="carte"><strong>9. Quel est votre premier cas concret, mesurable ?</strong><p>Un seul cas, un gain nommé. Pas un déploiement général, pas une promesse. Un cas qui marche, puis le suivant.</p></div><div class="carte"><strong>10. Comment on arrête tout, vite ?</strong><p>Un vendredi soir, qui coupe l'accès, et en combien de temps ? Un bouton d'arrêt et des accès révocables, testés avant l'incident.</p></div></div></section>
+<section><h2>Recevoir le guide <span class="accent">par courriel</span></h2>
+<p class="lead">Laissez votre courriel professionnel, je vous envoie le guide et, une fois par mois au plus, une preuve ou un cas réel. Jamais de spam, désinscription en un clic.</p>
+<form action="https://formspree.io/f/xaeoqzle" method="POST">
+<input type="hidden" name="_subject" value="Guide gratuit — 10 questions IA">
+<input type="email" name="email" required placeholder="vous@votrecabinet.ca" aria-label="Votre courriel professionnel">
+<button class="bouton" type="submit">Recevoir le guide</button></form></section>
+<div class="final"><h2>Une question vous a arrêté ?</h2><p>Un premier échange de 15 minutes, à distance, sans engagement.</p><a class="bouton" href="mailto:contact@camaraconseil.ca">Demander l'échange de 15 minutes</a></div>
+<footer>Camara Conseil — Dieppe, Nouveau-Brunswick · Amérique du Nord (Québec–Montréal), Europe, Afrique<br>
+<a href="mailto:contact@camaraconseil.ca">contact@camaraconseil.ca</a> · <a href="https://www.linkedin.com/company/camaraconseil/">LinkedIn</a><br>
+L'agent ne remplace jamais l'humain. Il allège ses tâches et laisse toujours l'humain décider.</footer>
+</body></html>
