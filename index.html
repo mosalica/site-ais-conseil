@@ -82,6 +82,18 @@ footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer 
 </section>
 
 
+<style>
+#flux .carte{position:relative}
+#flux .carte::after{content:"›";position:absolute;right:-18px;top:50%;transform:translateY(-50%);font-size:28px;color:#147d7a;animation:courant 1.6s ease-in-out infinite;z-index:2}
+#flux .carte:nth-child(3)::after{content:"⌄";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}
+#flux .carte:nth-child(6)::after{content:""}
+@keyframes courant{0%,100%{opacity:.25;transform:translateY(-50%) translateX(0)}50%{opacity:1;transform:translateY(-50%) translateX(4px)}}
+#flux .carte:nth-child(3)::after{animation:courant-bas 1.6s ease-in-out infinite}
+@keyframes courant-bas{0%,100%{opacity:.25}50%{opacity:1}}
+#flux .carte{transition:box-shadow .3s,transform .3s}
+#flux .carte.actif{box-shadow:0 0 0 3px #147d7a,0 14px 30px rgba(20,125,122,.25);transform:translateY(-3px)}
+#flux .carte.actif-humain{box-shadow:0 0 0 3px #c98a2d,0 14px 30px rgba(201,138,45,.3);transform:translateY(-3px)}
+</style>
 <section id="flux">
 <h2>Vos flux, sous vos yeux — <span class="accent">l'humain décide</span></h2>
 <p class="lead">Chaque étape de votre cabinet, automatisée par un assistant gardé : il prépare, il vérifie, il s'arrête quand un humain doit trancher.</p>
@@ -282,5 +294,10 @@ document.getElementById('btn-bloquer').addEventListener('click',function(){docum
 (function(){var b=document.getElementById('assistant-bouton');var pan=document.getElementById('assistant-panneau');var rep=document.getElementById('assistant-reponse');if(!b)return;
 b.addEventListener('click',function(){pan.style.display=(pan.style.display==='none'?'block':'none');});
 document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){rep.textContent=q.getAttribute('data-r');});});})();
+</script>
+<script>
+(function(){var cartes=document.querySelectorAll('#flux .carte');if(!cartes.length)return;var i=0;
+function allumer(){cartes.forEach(function(c,k){c.classList.remove('actif','actif-humain');if(k===i)c.classList.add(k===3?'actif-humain':'actif');});i=(i+1)%cartes.length;}
+allumer();setInterval(allumer,1400);})();
 </script>
 </body></html>
