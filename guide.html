@@ -60,14 +60,61 @@ footer{background:#071626;color:#9db4c4;padding:34px 6vw;line-height:1.7}footer 
 
 .grille{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:820px){.grille{grid-template-columns:1fr}}
 form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}input[type=email]{padding:14px 18px;border-radius:999px;border:1px solid #cbbfa5;min-width:280px;font-size:1rem}
+
+/* Passe portfolio animé premium 28 déc 2026 */
+img{transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .8s}
+.bandeau,.theme-panneau,.presentation{overflow:hidden}
+.theme-panneau img,.bandeau img{animation:ccKen 14s ease-in-out infinite alternate;will-change:transform}
+.theme-panneau:hover img,.bandeau:hover img{animation-play-state:paused;transform:scale(1.06)}
+.hero img.fond,img.fond{animation:ccKen 22s ease-in-out infinite alternate}
+.presentation img{animation:ccHalo 4.5s ease-in-out infinite}
+@keyframes ccKen{from{transform:scale(1) translateY(0)}to{transform:scale(1.09) translateY(-1.5%)}}
+@keyframes ccHalo{0%,100%{box-shadow:0 0 0 0 rgba(201,138,45,.0)}50%{box-shadow:0 0 0 10px rgba(201,138,45,.18),0 18px 40px rgba(7,22,38,.25)}}
+.carte,.chiffre,.question,details{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.carte:hover,.chiffre:hover{transform:translateY(-6px);box-shadow:0 22px 48px rgba(7,22,38,.20)}
+.chiffre .n{animation:ccPulseN 3.6s ease-in-out infinite}
+@keyframes ccPulseN{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.cc-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.cc-reveal.cc-on{opacity:1;transform:none}
+.cc-flow{position:relative;overflow:hidden;background:radial-gradient(circle at 12% 8%,rgba(201,138,45,.38),transparent 36%),radial-gradient(circle at 90% 15%,rgba(42,157,143,.42),transparent 38%),linear-gradient(135deg,#071626,#0a1e30 55%,#0d2c42);color:#f5efe4;border:1px solid rgba(127,209,207,.4);border-radius:24px;padding:24px;margin:22px 0;box-shadow:0 24px 60px rgba(7,22,38,.30)}
+.cc-flow-titre{font-weight:900;letter-spacing:.14em;font-size:.8rem;color:#ffd98a;text-transform:uppercase}
+.cc-flux{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;margin-top:16px}
+.cc-cadre{background:rgba(255,255,255,.08);border:1px solid rgba(127,209,207,.5);border-radius:18px;padding:18px 14px;text-align:center;backdrop-filter:blur(8px);animation:ccCadre 4.8s ease-in-out infinite}
+.cc-cadre:nth-child(3){animation-delay:1.4s;border-color:rgba(255,217,138,.7)}
+.cc-cadre:nth-child(5){animation-delay:2.8s;border-color:rgba(127,209,207,.95)}
+.cc-cadre strong{display:block;font-size:1.12rem;letter-spacing:.05em}
+.cc-cadre span{color:#c3d2de;font-size:.95rem}
+.cc-fleche{position:relative;color:#ffd98a;font-size:1.9rem;font-weight:900;animation:ccFleche 1.4s ease-in-out infinite}
+.cc-fleche::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:#7fd1cf;box-shadow:0 0 14px #7fd1cf;animation:ccJeton 1.4s ease-in-out infinite}
+@keyframes ccCadre{0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 0 rgba(127,209,207,0)}40%{transform:translateY(-7px) scale(1.03);box-shadow:0 16px 38px rgba(42,157,143,.42)}}
+@keyframes ccFleche{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(8px);opacity:1}}
+@keyframes ccJeton{0%{transform:translate(-18px,-50%);opacity:0}35%{opacity:1}100%{transform:translate(14px,-50%);opacity:0}}
+.demo .ecran{box-shadow:inset 0 0 0 1px rgba(127,209,207,.25),0 24px 60px rgba(7,22,38,.35)}
+.bascule button{transition:transform .3s,box-shadow .3s}
+.bascule button:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(7,22,38,.25)}
+@media(max-width:820px){.cc-flux{grid-template-columns:1fr}.cc-fleche{justify-self:center;transform:rotate(90deg);animation:none}.cc-fleche::after{animation:none;display:none}.cc-flow{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){.theme-panneau img,.bandeau img,.hero img.fond,img.fond,.presentation img,.cc-cadre,.cc-fleche,.cc-fleche::after,.chiffre .n{animation:none}.cc-reveal{opacity:1;transform:none;transition:none}}
+
+/* cc-all-tabs-2026-12-28 — tous onglets animés parlants */
+.cc-flow.cc-compact{padding:20px 22px}.cc-flow.cc-compact .cc-cadre{padding:15px 12px}
+nav .liens a{position:relative;transition:color .3s,transform .3s}nav .liens a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;background:linear-gradient(90deg,#c98a2d,#2a9d8f);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}nav .liens a:hover,nav .liens a:focus-visible{transform:translateY(-1px)}nav .liens a:hover::after,nav .liens a:focus-visible::after{transform:scaleX(1)}
+section h2 .accent,section h2 .defile{background-size:200% 100%;animation:ccShine 5s ease-in-out infinite}
+@keyframes ccShine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.final{position:relative;overflow:hidden;background:radial-gradient(circle at 15% 10%,rgba(201,138,45,.35),transparent 38%),radial-gradient(circle at 88% 20%,rgba(42,157,143,.38),transparent 40%),linear-gradient(135deg,#071626,#0d2c42)}
+.final .bouton,.bouton{transition:transform .3s,box-shadow .3s}.final .bouton{animation:ccHalo 4.5s ease-in-out infinite}.bouton:hover,.bouton:focus-visible{transform:translateY(-3px);box-shadow:0 16px 36px rgba(7,22,38,.32)}
+details:hover,details:focus-within{transform:translateX(4px);box-shadow:0 14px 34px rgba(7,22,38,.14)}
+.temps button,.theme-btn,.faq-q{transition:transform .35s,box-shadow .35s,border-color .35s}.temps button:hover,.theme-btn:hover,.faq-q:hover{transform:translateY(-4px);box-shadow:0 18px 42px rgba(7,22,38,.18)}
+#arbre .carte,#tree .carte,.flux-carte{animation:ccCadre 5.2s ease-in-out infinite}#arbre .carte:nth-child(2n),#tree .carte:nth-child(2n),.flux-carte:nth-child(2n){animation-delay:1.3s}#arbre .carte:nth-child(3n),#tree .carte:nth-child(3n),.flux-carte:nth-child(3n){animation-delay:2.6s}
+input,textarea,select{transition:box-shadow .3s,border-color .3s}input:focus,textarea:focus,select:focus{outline:none;border-color:#2a9d8f;box-shadow:0 0 0 4px rgba(42,157,143,.22)}
+@media(prefers-reduced-motion:reduce){nav .liens a::after,section h2 .accent,section h2 .defile,.final .bouton,#arbre .carte,#tree .carte,.flux-carte{animation:none;transition:none}}
 </style></head><body>
-<nav><a class="logo" href="index.html">Camara <span>Conseil</span></a><div class="liens"><a href="index.html#demo">Démos</a><a href="notre-approche.html">Méthode</a><a href="services.html">Services</a><a href="a-propos.html#contact">Contact</a></div></nav>
+<nav><a class="logo" href="index.html">Camara <span>Conseil</span></a><div class="liens"><a href="index.html#demo">Démos</a><a href="notre-approche.html">Méthode</a><a href="services.html">Services</a><a href="histoire.html">Histoire</a><a href="a-propos.html#contact">Contact</a></div></nav>
 <header class="hero"><img class="fond" src="arbre-facettes.webp" alt="Arbre de vie en facettes"><div class="voile"></div>
 <div class="contenu"><div class="surtitre">Guide gratuit</div><h1>10 questions avant de brancher l'IA <span class="defile">sur vos données.</span></h1>
 <p>La plupart des projets IA s'arrêtent entre la démo et la production. Je suis le pont. Si vous répondez « je ne sais pas » à plus de deux de ces questions, c'est là qu'il faut commencer — pas par l'outil.</p></div></header>
 <div class="frise"></div>
-<section><div class="grille"><div class="carte"><strong>1. Quelles données, exactement, l'IA va-t-elle toucher ?</strong><p>Pas « nos données », mais la liste : dossiers clients, factures, courriels, contrats. Si on ne peut pas nommer les données, on ne peut pas les protéger.</p></div><div class="carte"><strong>2. Qui peut voir quoi ?</strong><p>Chaque personne ne voit que ce dont elle a besoin — et l'IA non plus ne voit pas tout. Un accès par rôles, écrit noir sur blanc, avant le premier branchement.</p></div><div class="carte"><strong>3. Où vont vos données quand l'IA répond ?</strong><p>Chez vous, ou chez un fournisseur, dans quelle province, dans quel pays ? Au Québec, communiquer des renseignements personnels hors Québec exige une évaluation avant l'envoi.</p></div><div class="carte"><strong>4. Que garde le fournisseur, et combien de temps ?</strong><p>Seule l'entente écrite encadre conservation, utilisation et incidents. Un pouce levé sur une réponse peut prolonger la conservation de toute la conversation, jusqu'à plusieurs années.</p></div><div class="carte"><strong>5. Qui décide quand l'IA agit ?</strong><p>L'IA prépare, l'humain décide. Aucun paiement, aucun envoi sans validation humaine. Si votre outil peut agir seul, ce n'est pas un assistant, c'est un risque.</p></div><div class="carte"><strong>6. Que se passe-t-il quand l'IA se trompe ?</strong><p>Elle se trompera. Le saurez-vous, et pourrez-vous revenir en arrière ? Il faut un journal, et un moyen d'annuler.</p></div><div class="carte"><strong>7. Comment savez-vous que quelque chose a changé ?</strong><p>Chaque action laisse une trace : qui a approuvé, quand, selon quels critères. Sans registre, vous découvrez les problèmes trop tard.</p></div><div class="carte"><strong>8. Vos identifiants sont-ils inventoriés ?</strong><p>Combien d'identifiants non humains avez-vous, et où sont-ils ? C'est la question d'ouverture de mon Diagnostic, et la réponse surprend presque toujours.</p></div><div class="carte"><strong>9. Quel est votre premier cas concret, mesurable ?</strong><p>Un seul cas, un gain nommé. Pas un déploiement général, pas une promesse. Un cas qui marche, puis le suivant.</p></div><div class="carte"><strong>10. Comment on arrête tout, vite ?</strong><p>Un vendredi soir, qui coupe l'accès, et en combien de temps ? Un bouton d'arrêt et des accès révocables, testés avant l'incident.</p></div></div></section>
-<section><h2>Recevoir le guide <span class="accent">par courriel</span></h2>
+<section><div class="cc-flow cc-compact" data-cc-all-tabs="1"><div class="cc-flow-titre">Guide · en animation</div><div class="cc-flux"><div class="cc-cadre"><strong>Quelles données ?</strong><span>nommez-les</span></div><div class="cc-fleche" aria-hidden="true">→</div><div class="cc-cadre"><strong>Qui voit quoi ?</strong><span>accès écrits</span></div><div class="cc-fleche" aria-hidden="true">→</div><div class="cc-cadre"><strong>Qui décide ?</strong><span>un humain nommé</span></div></div></div><div class="grille"><div class="carte"><strong>1. Quelles données, exactement, l'IA va-t-elle toucher ?</strong><p>Pas « nos données », mais la liste : dossiers clients, factures, courriels, contrats. Si on ne peut pas nommer les données, on ne peut pas les protéger.</p></div><div class="carte"><strong>2. Qui peut voir quoi ?</strong><p>Chaque personne ne voit que ce dont elle a besoin — et l'IA non plus ne voit pas tout. Un accès par rôles, écrit noir sur blanc, avant le premier branchement.</p></div><div class="carte"><strong>3. Où vont vos données quand l'IA répond ?</strong><p>Chez vous, ou chez un fournisseur, dans quelle province, dans quel pays ? Au Québec, communiquer des renseignements personnels hors Québec exige une évaluation avant l'envoi.</p></div><div class="carte"><strong>4. Que garde le fournisseur, et combien de temps ?</strong><p>Seule l'entente écrite encadre conservation, utilisation et incidents. Un pouce levé sur une réponse peut prolonger la conservation de toute la conversation, jusqu'à plusieurs années.</p></div><div class="carte"><strong>5. Qui décide quand l'IA agit ?</strong><p>L'IA prépare, l'humain décide. Aucun paiement, aucun envoi sans validation humaine. Si votre outil peut agir seul, ce n'est pas un assistant, c'est un risque.</p></div><div class="carte"><strong>6. Que se passe-t-il quand l'IA se trompe ?</strong><p>Elle se trompera. Le saurez-vous, et pourrez-vous revenir en arrière ? Il faut un journal, et un moyen d'annuler.</p></div><div class="carte"><strong>7. Comment savez-vous que quelque chose a changé ?</strong><p>Chaque action laisse une trace : qui a approuvé, quand, selon quels critères. Sans registre, vous découvrez les problèmes trop tard.</p></div><div class="carte"><strong>8. Vos identifiants sont-ils inventoriés ?</strong><p>Combien d'identifiants non humains avez-vous, et où sont-ils ? C'est la question d'ouverture de mon Diagnostic, et la réponse surprend presque toujours.</p></div><div class="carte"><strong>9. Quel est votre premier cas concret, mesurable ?</strong><p>Un seul cas, un gain nommé. Pas un déploiement général, pas une promesse. Un cas qui marche, puis le suivant.</p></div><div class="carte"><strong>10. Comment on arrête tout, vite ?</strong><p>Un vendredi soir, qui coupe l'accès, et en combien de temps ? Un bouton d'arrêt et des accès révocables, testés avant l'incident.</p></div></div></section>
+<section><h2>Recevoir le guide <span class="accent">par courriel</span></h2><div class="cc-flow cc-compact" data-cc-all-tabs="1"><div class="cc-flow-titre">Recevoir le guide · en animation</div><div class="cc-flux"><div class="cc-cadre"><strong>Votre courriel</strong><span>professionnel</span></div><div class="cc-fleche" aria-hidden="true">→</div><div class="cc-cadre"><strong>Envoi par moi</strong><span>pas de spam</span></div><div class="cc-fleche" aria-hidden="true">→</div><div class="cc-cadre"><strong>Vous lisez</strong><span>puis vous décidez</span></div></div></div>
 <p class="lead">Laissez votre courriel professionnel, je vous envoie le guide et, une fois par mois au plus, une preuve ou un cas réel. Jamais de spam, désinscription en un clic.</p>
 <form action="https://formspree.io/f/xaeoqzle" method="POST">
 <input type="hidden" name="_subject" value="Guide gratuit — 10 questions IA">
@@ -77,4 +124,8 @@ form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}input[type=emai
 <footer>Camara Conseil — Dieppe, Nouveau-Brunswick · Amérique du Nord (Québec–Montréal), Europe, Afrique<br>
 <a href="mailto:contact@camaraconseil.ca">contact@camaraconseil.ca</a> · <a href="https://www.linkedin.com/company/camaraconseil/">LinkedIn</a><br>
 L'agent ne remplace jamais l'humain. Il allège ses tâches et laisse toujours l'humain décider.</footer>
+
+<script>
+(function(){var els=document.querySelectorAll('section,.carte,.chiffre,.cc-flow');if(!('IntersectionObserver' in window)){return}els.forEach(function(e){e.classList.add('cc-reveal')});var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('cc-on');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
+</script>
 </body></html>
