@@ -171,16 +171,17 @@ input,textarea,select{transition:box-shadow .3s,border-color .3s}input:focus,tex
 @media(prefers-reduced-motion:reduce){.cc-sealed::before,.cc-sealed .cc-cadre,.cc-seal-stamp{animation:none}}
 </style>
 <style id="cc-hero-samourai-2026-12-28">
-/* Accueil — fond samouraï assombri de 60 %, flou léger, mouvement lent, titre net */
-.hero img.fond{filter:brightness(.40) saturate(.84) blur(2px);transform:scale(1.07);transform-origin:center 38%;animation:ccHeroSamourai 38s ease-in-out infinite alternate;will-change:transform}
-.hero .voile{z-index:1;background:linear-gradient(90deg,rgba(7,22,38,.58) 0%,rgba(7,22,38,.38) 48%,rgba(7,22,38,.20) 100%),linear-gradient(180deg,rgba(7,22,38,.30) 0%,rgba(7,22,38,.08) 52%,rgba(7,22,38,.48) 100%)}
-.hero .contenu{z-index:3;filter:none}
-.hero .surtitre{color:#9be3df;font-weight:700;text-shadow:0 1px 10px rgba(0,0,0,.85)}
-.hero h1{letter-spacing:-.015em;text-shadow:0 2px 20px rgba(0,0,0,.78),0 1px 3px rgba(0,0,0,.92)}
-.hero p{color:#eef5f8;text-shadow:0 1px 12px rgba(0,0,0,.88),0 1px 2px rgba(0,0,0,.9)}
-@keyframes ccHeroSamourai{from{transform:scale(1.07) translate3d(0,0,0)}to{transform:scale(1.13) translate3d(-.8%,-1.4%,0)}}
-@media(max-width:820px){.hero img.fond{filter:brightness(.40) saturate(.84) blur(1.5px)}.hero .voile{background:linear-gradient(180deg,rgba(7,22,38,.62) 0%,rgba(7,22,38,.44) 58%,rgba(7,22,38,.60) 100%)}}
-@media(prefers-reduced-motion:reduce){.hero img.fond{animation:none;transform:scale(1.07)}}
+/* Accueil épuré — recadrage arbre seul, maison/ciel/feuilles hors cadre, voile marine fort, titre dominant */
+.hero{background:#071626}
+.hero img.fond{object-position:16% 42%!important;filter:brightness(.30) saturate(.52) contrast(1.05) blur(3px);transform:scale(2.05);transform-origin:18% 46%;animation:ccHeroEpure 42s ease-in-out infinite alternate;will-change:transform;opacity:.92}
+@keyframes ccHeroEpure{from{transform:scale(2.05) translateX(0)}to{transform:scale(2.18) translateX(1.2%)}}
+.hero .voile{z-index:1;background:linear-gradient(90deg,rgba(7,22,38,.96) 0%,rgba(7,22,38,.88) 42%,rgba(7,22,38,.68) 72%,rgba(7,22,38,.82) 100%),linear-gradient(180deg,rgba(7,22,38,.72) 0%,rgba(7,22,38,.28) 46%,rgba(7,22,38,.88) 100%)}
+.hero .contenu{z-index:3;filter:none;max-width:760px}
+.hero .surtitre{color:#9be3df;font-weight:800;letter-spacing:.22em;text-shadow:0 1px 12px rgba(0,0,0,.95)}
+.hero h1{font-size:clamp(3.4rem,7.2vw,6.8rem);line-height:.98;letter-spacing:-.025em;text-shadow:0 3px 28px rgba(0,0,0,.92),0 1px 4px rgba(0,0,0,.98)}
+.hero p{color:#f2f7fa;font-size:1.22rem;max-width:590px;text-shadow:0 1px 14px rgba(0,0,0,.95)}
+@media(max-width:820px){.hero img.fond{object-position:22% 40%!important;filter:brightness(.28) saturate(.5) blur(2.5px);transform:scale(2.35);transform-origin:24% 44%}.hero .voile{background:linear-gradient(180deg,rgba(7,22,38,.94) 0%,rgba(7,22,38,.82) 52%,rgba(7,22,38,.94) 100%)}.hero h1{font-size:clamp(3rem,14vw,4.6rem)}.hero p{font-size:1.08rem}}
+@media(prefers-reduced-motion:reduce){.hero img.fond{animation:none;transform:scale(2.05)}}
 </style>
 </head><body><nav><a class="logo" href="index.html">Camara <span>Conseil</span></a><button class="cc-burger cc-burger-static" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('nav');var o=n.classList.toggle('cc-open');this.setAttribute('aria-expanded',o);this.innerHTML=o?'&#10005;':'&#9776;'">&#9776;</button><div class="liens"><a href="index.html#demo">Demos</a><a href="our-approach.html">Method</a><a href="services.html">Services</a><a href="guide.html">Free guide</a><a href="#self-test">Self-test</a><a href="proofs.html">Proofs</a><a href="story.html">Story</a><a href="about.html#contact">Contact</a></div><a href="../index.html" style="border:1px solid #c98a2d;border-radius:999px;padding:4px 12px;color:#ffd98a;text-decoration:none;margin-left:16px;white-space:nowrap">FR | EN</a></nav>
 <header class="hero"><img class="fond" src="../arbre-samourai-fort.webp" alt="Tree of life, samurai painting"><div class="voile"></div>
